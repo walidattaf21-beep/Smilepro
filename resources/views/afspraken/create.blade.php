@@ -3,7 +3,6 @@
 @section('title', 'Afspraak maken')
 
 @section('dashboard')
-    <p class="label">Afspraken</p>
     <h1 class="pagina-titel">Afspraak maken</h1>
     <p class="dashboard-intro">Kies waarvoor u komt en bevestig uw afspraak.</p>
 

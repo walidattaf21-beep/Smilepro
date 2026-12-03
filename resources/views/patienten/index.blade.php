@@ -3,7 +3,6 @@
 @section('title', 'Patiënten')
 
 @section('dashboard')
-    <p class="label">Patiënten</p>
     <h1 class="pagina-titel">Patiëntenoverzicht</h1>
     <p class="dashboard-intro">Alle geregistreerde patiënten van SmilePro, op alfabetische volgorde.</p>
 

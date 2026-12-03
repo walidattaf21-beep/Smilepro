@@ -11,13 +11,12 @@ class Index
 {
     /**
      * Bepaalt wat de ingelogde gebruiker op zijn dashboard ziet:
-     * de naam van zijn rol, de tegels die bij die rol horen (config/dashboard.php)
-     * en voor een patiënt ook zijn komende afspraken.
+     * de tegels die bij zijn rol horen (config/dashboard.php)
+     * en voor een patiënt ook zijn komende afspraken. De naam van de rol staat in de balk van de layout.
      */
     public function index(User $gebruiker): array
     {
         $dashboard = [
-            'rolNaam' => $gebruiker->getRolNaam(),
             'tegels' => config('dashboard.menu.' . $gebruiker->rol, []),
             'afspraken' => null,
             'afsprakenMelding' => null,

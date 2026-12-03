@@ -3,7 +3,7 @@
 @section('title', $patient->naam)
 
 @section('dashboard')
-    <p class="label"><a href="{{ route('patienten.index') }}" class="terug-link">Patiënten</a></p>
+    <a href="{{ route('patienten.index') }}" class="terug-link"><span aria-hidden="true">&larr;</span> Alle patiënten</a>
     <h1 class="pagina-titel">{{ $patient->naam }}</h1>
     <p class="dashboard-intro">Patiënt sinds {{ \Illuminate\Support\Carbon::parse($patient->patient_sinds)->translatedFormat('j F Y') }}.</p>
 

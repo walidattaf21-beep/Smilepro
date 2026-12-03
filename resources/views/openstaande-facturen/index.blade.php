@@ -3,7 +3,6 @@
 @section('title', 'Openstaande facturen')
 
 @section('dashboard')
-    <p class="label">Facturen</p>
     <h1 class="pagina-titel">Openstaande facturen</h1>
     <p class="dashboard-intro">Facturen die nog niet betaald zijn. De factuur die het eerst vervalt staat bovenaan.</p>
 

@@ -3,7 +3,6 @@
 @section('title', 'Vrije tijden')
 
 @section('dashboard')
-    <p class="label">Afspraken</p>
     <h1 class="pagina-titel">Vrije tijden</h1>
     <p class="dashboard-intro">Op deze momenten heeft een tandarts nog tijd voor u. Elke afspraak duurt 30 minuten. Klik op een moment om een afspraak te maken.</p>
 

@@ -3,7 +3,6 @@
 @section('title', 'Agenda')
 
 @section('dashboard')
-    <p class="label">Agenda</p>
     <h1 class="pagina-titel">Mijn agenda</h1>
     <p class="dashboard-intro">
         Week van {{ $maandag->translatedFormat('j F') }} tot en met {{ $zondag->translatedFormat('j F Y') }}.

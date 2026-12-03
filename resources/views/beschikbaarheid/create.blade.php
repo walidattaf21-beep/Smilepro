@@ -3,7 +3,6 @@
 @section('title', 'Beschikbaarheid instellen')
 
 @section('dashboard')
-    <p class="label">Beschikbaarheid</p>
     <h1 class="pagina-titel">Beschikbaarheid instellen</h1>
     <p class="dashboard-intro">
         Kies een dag en de tijden waarop u afspraken kunt aannemen.
