@@ -21,7 +21,14 @@ return [
     'menu' => [
         'patient' => [],
 
-        'tandarts' => [],
+        'tandarts' => [
+            [
+                'route' => 'beschikbaarheid.create',
+                'actief' => 'beschikbaarheid.*',
+                'titel' => 'Beschikbaarheid',
+                'tekst' => 'Geef aan op welke dagen en tijden u afspraken kunt aannemen.',
+            ],
+        ],
 
         'assistent' => [],
     ],

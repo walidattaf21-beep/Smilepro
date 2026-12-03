@@ -558,13 +558,16 @@ main {
 .veld-rij {
     display: grid;
     gap: var(--space-l);
+    align-items: start; /* een foutmelding onder het ene veld rekt het andere veld niet uit */
 }
 
 .veld label {
     font-weight: 700;
 }
 
-.veld input {
+.veld input,
+.veld select,
+.veld textarea {
     width: 100%;
     min-height: 3rem;
     padding: var(--space-s) var(--space-m);
@@ -575,13 +578,17 @@ main {
     font: inherit; /* minstens 16px, anders zoomt een iPhone in bij het typen */
 }
 
-.veld input:focus-visible {
+.veld input:focus-visible,
+.veld select:focus-visible,
+.veld textarea:focus-visible {
     border-color: var(--accent);
     outline-offset: 1px;
 }
 
 /* Rode rand bij een veld met een fout (aria-invalid zet de view alleen als er een fout is) */
-.veld input[aria-invalid="true"] {
+.veld input[aria-invalid="true"],
+.veld select[aria-invalid="true"],
+.veld textarea[aria-invalid="true"] {
     border: 2px solid var(--danger);
 }
 
@@ -629,6 +636,11 @@ main {
     /* Postcode smal, woonplaats breed */
     .veld-rij {
         grid-template-columns: 1fr 2fr;
+    }
+
+    /* Twee even brede velden, bijvoorbeeld "Van" en "Tot" */
+    .veld-rij-gelijk {
+        grid-template-columns: 1fr 1fr;
     }
 }
 

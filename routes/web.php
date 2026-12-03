@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AfspraakController;
+use App\Http\Controllers\BeschikbaarheidController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\RegistratieController;
@@ -23,4 +24,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/afspraken', [AfspraakController::class, 'index'])->name('afspraken.index');
     Route::get('/afspraken/maken', [AfspraakController::class, 'create'])->name('afspraken.create');
+});
+
+// Alleen voor tandartsen (middleware ControleerRol); een andere rol krijgt foutcode 403.
+Route::middleware(['auth', 'rol:tandarts'])->group(function () {
+    Route::get('/beschikbaarheid', [BeschikbaarheidController::class, 'create'])->name('beschikbaarheid.create');
+    Route::post('/beschikbaarheid', [BeschikbaarheidController::class, 'store'])->name('beschikbaarheid.store');
 });
