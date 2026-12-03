@@ -6,12 +6,12 @@
    media query per onderdeel voor grotere schermen.
    ============================================================= */
 
-/* ---------- Omgeving: app-balk en inhoud ----------
-   Mobiel: logo en uitloggen op de eerste regel, het menu eronder (zijwaarts scrollen als het niet past).
-   Vanaf 960px: logo, menu en account op één regel. */
+/* ---------- Omgeving: balk bovenaan, menu links, inhoud rechts ----------
+   Mobiel: de balk met logo, Home en uitloggen; daaronder het menu als rij (zijwaarts scrollen als het niet past).
+   Vanaf 960px: het menu als kolom links naast de inhoud. */
 .app {
-    --bg-muted: #eef2f5;      /* kop van een tabel, hover van een rij */
-    --balk-hoogte: 4rem;
+    --bg-muted: #eef2f5;      /* kop van een tabel, actief menu-item */
+    --balk-hoogte: 3.75rem;
 }
 
 .app-balk {
@@ -23,24 +23,17 @@
 }
 
 .app-balk-inhoud {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-        "logo account"
-        "menu menu";
+    display: flex;
     align-items: center;
-    gap: 0 var(--space-l);
-    max-width: 72rem;
-    margin: 0 auto;
+    gap: var(--space-m);
+    min-height: var(--balk-hoogte);
     padding: 0 var(--space-m);
 }
 
 .app-logo {
-    grid-area: logo;
     display: inline-flex;
     align-items: center;
     gap: var(--space-xs);
-    min-height: 3.5rem;
     color: var(--bg-surface);
     font-family: var(--font-display);
     font-size: 1.25rem;
@@ -54,56 +47,28 @@
     border-radius: 6px;
 }
 
-.app-menu {
-    grid-area: menu;
-    min-width: 0;
-    margin: 0 calc(-1 * var(--space-m));
-    overflow-x: auto;
-    border-top: 1px solid rgb(255 255 255 / 0.12);
-    /* Rechts vervagen: zo zie je dat er nog meer menu is als je zijwaarts scrollt */
-    mask-image: linear-gradient(to right, #000 85%, transparent);
-}
-
-.app-menu ul {
-    display: flex;
-    gap: var(--space-2xs);
-    margin: 0;
-    padding: 0 var(--space-xs);
-    list-style: none;
-}
-
-.app-menu a {
-    display: flex;
-    align-items: center;
-    height: 3rem;
-    padding: 0 var(--space-s);
+/* Duidelijke weg terug naar de website */
+.app-home {
+    padding: var(--space-2xs) var(--space-s);
     color: var(--text-inverse);
-    font-size: 0.9375rem;
+    border-radius: var(--radius-sm);
     font-weight: 700;
     text-decoration: none;
-    white-space: nowrap;
-    border-bottom: 3px solid transparent;
-    transition: color var(--duration-fast) ease, border-color var(--duration-fast) ease;
 }
 
-.app-menu a:hover {
+.app-home:hover {
+    background: rgb(255 255 255 / 0.1);
     color: var(--bg-surface);
-}
-
-/* De pagina waar je nu bent (aria-current zet de layout alleen op de actieve link) */
-.app-menu a[aria-current="page"] {
-    color: var(--bg-surface);
-    border-bottom-color: var(--accent-soft);
 }
 
 .app-account {
-    grid-area: account;
     display: flex;
     align-items: center;
     gap: var(--space-m);
+    margin-left: auto;
 }
 
-/* Naam en rol: op mobiel en een smalle laptop verborgen (geen ruimte), vanaf 640px en 1200px zichtbaar */
+/* Naam en rol: op mobiel verborgen (geen ruimte), vanaf 640px zichtbaar */
 .app-gebruiker {
     display: none;
     margin: 0;
@@ -145,63 +110,111 @@
     }
 }
 
-@media (min-width: 1200px) {
-    .app .app-gebruiker {
-        display: block;
-    }
+/* Menu: mobiel een rij onder de balk */
+.app-menu {
+    min-width: 0;
+    overflow-x: auto;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    /* Rechts vervagen: zo zie je dat er nog meer menu is als je zijwaarts scrollt */
+    mask-image: linear-gradient(to right, #000 85%, transparent);
 }
 
-@media (min-width: 960px) {
-    .app-balk-inhoud {
-        grid-template-columns: auto minmax(0, 1fr) auto;
-        grid-template-areas: "logo menu account";
-        min-height: var(--balk-hoogte);
-    }
+/* De kop met de rol staat alleen in het menu links (desktop) */
+.app-menu-kop {
+    display: none;
+}
 
-    .app-menu {
-        margin: 0;
-        border-top: 0;
-        mask-image: none;
-    }
+.app-menu ul {
+    display: flex;
+    gap: var(--space-2xs);
+    margin: 0;
+    padding: var(--space-xs) var(--space-s);
+    list-style: none;
+}
 
-    .app-menu ul {
-        gap: 0;
-        padding: 0;
-    }
+.app-menu a {
+    display: block;
+    padding: var(--space-xs) var(--space-s);
+    color: var(--text-primary);
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color var(--duration-fast) ease;
+}
 
-    /* Naast een menu met vijf onderdelen past de naam niet; die staat ook al op het overzicht */
-    .app-gebruiker {
-        display: none;
-    }
+.app-menu a:hover {
+    background: var(--bg-muted);
+}
 
-    .app-menu a {
-        height: var(--balk-hoogte);
-        border-top: 3px solid transparent;
-    }
+/* De pagina waar je nu bent (aria-current zet de layout alleen op de actieve link) */
+.app-menu a[aria-current="page"] {
+    background: var(--accent-soft);
+    color: var(--accent);
 }
 
 .app-inhoud {
-    padding-top: var(--space-xl);
-    padding-bottom: var(--space-3xl);
+    min-width: 0;
+    padding: var(--space-xl) var(--space-m) var(--space-3xl);
 }
 
-/* Meldingen staan in de inhoud, boven de paginatitel */
+@media (min-width: 960px) {
+    /* Menu links (vaste breedte), inhoud rechts; minmax(0, 1fr) zodat een brede tabel niets oprekt */
+    .app-omgeving {
+        display: grid;
+        grid-template-columns: 15rem minmax(0, 1fr);
+        flex: 1;
+    }
+
+    .app-menu {
+        overflow: visible;
+        border-right: 1px solid var(--border-subtle);
+        border-bottom: 0;
+        mask-image: none;
+    }
+
+    /* Het menu blijft in beeld tijdens het scrollen, net onder de balk */
+    .app-menu-kop,
+    .app-menu ul {
+        position: sticky;
+    }
+
+    .app-menu-kop {
+        display: block;
+        top: var(--balk-hoogte);
+        margin: 0;
+        padding: var(--space-l) var(--space-l) var(--space-xs);
+        color: var(--text-muted);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    .app-menu ul {
+        top: calc(var(--balk-hoogte) + 3.25rem);
+        flex-direction: column;
+        padding: 0 var(--space-s);
+    }
+
+    .app-menu a {
+        padding: var(--space-s) var(--space-m);
+    }
+
+    .app-inhoud {
+        width: 100%;
+        max-width: 72rem;
+        padding: var(--space-2xl) var(--space-xl) var(--space-3xl);
+    }
+}
+
 .app-inhoud > .flash {
     margin: 0 0 var(--space-l);
 }
 
 .app .pagina-titel {
     font-size: clamp(1.75rem, 4vw, 2.25rem);
-}
-
-.app-voet {
-    padding: var(--space-l) 0;
-    border-top: 1px solid var(--border-subtle);
-    font-size: 0.9375rem;
-}
-
-.app-voet a {
-    color: var(--text-muted);
 }
 
 /* min-width: 0 voorkomt dat een brede tabel de hele kolom oprekt */

@@ -33,11 +33,11 @@ Geen wijziging. De naam in de welkomstekst komt uit de tabel `users` via `Auth::
 
 | Nr | Scenario | Stappen | Testdata (situatie) | Verwacht resultaat | Werkelijk resultaat | Geslaagd ja/nee | Opmerking |
 |----|----------|---------|---------------------|--------------------|---------------------|-----------------|-----------|
-| 1 | Naar het dashboard na inloggen (happy) | Log in via "Inloggen" | Een bestaand account | Je komt op `/dashboard` met de melding "U bent ingelogd.", de kop "Welkom, <jouw naam>." en bovenaan de donkere balk met het menu; onder "Overzicht" staat een streep, want daar ben je. | | | |
+| 1 | Naar het dashboard na inloggen (happy) | Log in via "Inloggen" | Een bestaand account | Je komt op `/dashboard` met de melding "U bent ingelogd.", de kop "Welkom, <jouw naam>." en links het menu met "Overzicht" lichtblauw (daar ben je). | | | |
 | 2 | Naar het dashboard na registreren (happy) | Maak een nieuw account aan via "Registreren" | Een e-mailadres dat nog niet bestaat | Je komt op `/dashboard` met de melding "Uw account is aangemaakt. U bent nu ingelogd." | | | |
-| 3 | Link in de header | Klik als ingelogde gebruiker op de homepagina op "Mijn dashboard". Klik daarna onderaan het dashboard op "Naar de website van SmilePro". | Ingelogd | Je komt op je dashboard, en met de tweede link weer op de homepagina. | | | |
+| 3 | Link in de header | Klik als ingelogde gebruiker op de homepagina op "Mijn dashboard". Klik daarna in de balk bovenaan op "Home" (of op het logo). | Ingelogd | Je komt op je dashboard, en met "Home" weer op de homepagina. | | | |
 | 4 | Dashboard zonder inloggen (unhappy) | Log uit en typ `/dashboard` in de adresbalk. Log daarna in. | Niet ingelogd | Je komt eerst op de inlogpagina. Na het inloggen kom je op het dashboard. | | | |
-| 5 | Responsive | Open het dashboard op 375px en op 1280px breed | Ingelogd | Mobiel: op de eerste regel van de balk het logo en "Uitloggen", daaronder het menu; past het menu niet, dan scroll je het zijwaarts (rechts vervaagt het). Geen horizontale scrollbalk op de pagina. Desktop: logo, menu, naam met rol en "Uitloggen" op één regel. De balk blijft bovenaan staan tijdens het scrollen. De footer staat onderaan het scherm, ook als de pagina kort is. | | | |
+| 5 | Responsive | Open het dashboard op 375px en op 1280px breed | Ingelogd | Mobiel: de balk met logo, "Home" en "Uitloggen", daaronder het menu als rij; past het niet, dan scroll je het zijwaarts (rechts vervaagt het). Geen horizontale scrollbalk op de pagina. Desktop: het menu staat als kolom links met de rol erboven en blijft staan tijdens het scrollen; de balk blijft bovenaan. | | | |
 
 ### Afwijkingen en verbeterpunten
 
@@ -55,7 +55,7 @@ Vul hier na het testen in:
 1. Na het inloggen stuurt `Sessies\Store::store()` de gebruiker met `redirect()->intended(route('dashboard'))` naar `/dashboard`.
 2. `routes/web.php` stuurt `/dashboard` naar `DashboardController@index`. De route zit in de `auth`-groep, dus een gast komt hier niet.
 3. `DashboardController::index()` geeft de view `dashboard.index` terug.
-4. `dashboard/index.blade.php` gebruikt `@extends('layouts.dashboard')`. Die layout is een eigen pagina (los van de website-layout `layouts.app`): een donkere balk met logo, het menu van de rol en "Uitloggen", daaronder de inhoud. Zo ziet de omgeving na het inloggen eruit als een programma en niet als de website, zoals in de wireframe.
+4. `dashboard/index.blade.php` gebruikt `@extends('layouts.dashboard')`. Die layout is een eigen pagina (los van de website-layout `layouts.app`): een donkere balk met logo, "Home" en "Uitloggen", daaronder links het menu van de rol en rechts de inhoud. Zo ziet de omgeving na het inloggen eruit als een programma en niet als de website.
 
 ### 2. Keuzes onderbouwd
 
@@ -76,7 +76,7 @@ De `auth`-middleware stuurt hem naar de route `login`.
 Na het inloggen heb je het menu van de website (Afspraken, Behandelingen, Ons team) niet nodig, maar wel het menu van je rol. Een eigen layout laadt `style.css` (kleuren, knoppen, formulieren) en `dashboard.css`, en toont alleen wat bij het werk hoort.
 
 **Hoe is het menu responsive?**
-De balk is een CSS-grid met `grid-template-areas`. Mobiel: `"logo account" / "menu menu"`, dus het menu staat op een eigen regel en scrollt zijwaarts met `overflow-x: auto`. Vanaf 960px wordt het `"logo menu account"`, alles op één regel. De naam en rol staan er pas vanaf 1200px naast, omdat ze anders niet passen naast vijf menu-items.
+Mobiel staat het menu als rij onder de balk en scrollt het zijwaarts met `overflow-x: auto`. Vanaf 960px wordt `.app-omgeving` een grid met `grid-template-columns: 15rem minmax(0, 1fr)`: het menu links, de inhoud rechts. `minmax(0, 1fr)` zorgt dat een brede tabel de kolom niet breder maakt dan het scherm. Met `position: sticky` blijft het menu in beeld tijdens het scrollen.
 
 **Waarom staat de footer nu altijd onderaan?**
 `body` is een flex-kolom met `min-height: 100vh` en `main` heeft `flex: 1`, dus de inhoud vult de ruimte op.
