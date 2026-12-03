@@ -24,4 +24,30 @@ class Factuur extends Model
             config('praktijk.betaaltermijn_dagen'),
         ]);
     }
+
+    /**
+     * Alle facturen die nog niet betaald zijn, met de patiënt en het aantal behandelingen.
+     * De factuur die het eerst vervalt staat bovenaan.
+     */
+    public static function getOpenstaande(): array
+    {
+        return DB::select(
+            "SELECT
+                f.id,
+                f.factuurnummer,
+                f.factuurdatum,
+                f.vervaldatum,
+                f.totaalbedrag,
+                p.id AS patient_id,
+                u.name AS patient,
+                COUNT(ub.id) AS aantal_behandelingen
+            FROM facturen f
+            INNER JOIN patienten p ON p.id = f.patient_id
+            INNER JOIN users u ON u.id = p.user_id
+            LEFT JOIN uitgevoerde_behandelingen ub ON ub.factuur_id = f.id
+            WHERE f.status = 'open'
+            GROUP BY f.id, f.factuurnummer, f.factuurdatum, f.vervaldatum, f.totaalbedrag, p.id, u.name
+            ORDER BY f.vervaldatum, f.factuurnummer"
+        );
+    }
 }

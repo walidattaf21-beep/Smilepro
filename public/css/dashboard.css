@@ -699,6 +699,15 @@
     background: var(--accent-soft);
 }
 
+.status-verlopen {
+    color: var(--danger);
+    background: var(--danger-soft);
+}
+
+.tekst-fout {
+    color: var(--danger);
+}
+
 .tabel-telling a {
     color: var(--accent);
 }

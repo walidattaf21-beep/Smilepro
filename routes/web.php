@@ -6,6 +6,7 @@ use App\Http\Controllers\BeschikbaarheidController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FactuurController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\OpenstaandeFactuurController;
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\RegistratieController;
 use App\Http\Controllers\SessieController;
@@ -65,4 +66,6 @@ Route::middleware(['auth', 'rol:assistent'])->group(function () {
         ->name('uitgevoerde-behandelingen.index');
     Route::get('/facturen/aanmaken', [FactuurController::class, 'create'])->name('facturen.create');
     Route::post('/facturen', [FactuurController::class, 'store'])->name('facturen.store');
+    Route::get('/facturen/openstaand', [OpenstaandeFactuurController::class, 'index'])
+        ->name('openstaande-facturen.index');
 });

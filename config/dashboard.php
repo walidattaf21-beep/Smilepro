@@ -68,6 +68,12 @@ return [
                 'titel' => 'Factuur aanmaken',
                 'tekst' => 'Maak een factuur van de behandelingen die nog niet gefactureerd zijn.',
             ],
+            [
+                'route' => 'openstaande-facturen.index',
+                'actief' => 'openstaande-facturen.*',
+                'titel' => 'Openstaande facturen',
+                'tekst' => 'Bekijk welke facturen nog betaald moeten worden en welke verlopen zijn.',
+            ],
         ],
     ],
 ];
