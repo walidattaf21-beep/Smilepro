@@ -49,4 +49,28 @@ class UitgevoerdeBehandeling extends Model
             [$patientId]
         );
     }
+
+    /**
+     * Per patiënt: hoeveel behandelingen nog niet gefactureerd zijn en wat ze samen kosten.
+     */
+    public static function getTeFactureren(): array
+    {
+        return DB::select(
+            'SELECT
+                p.id AS patient_id,
+                u.name AS patient,
+                COUNT(ub.id) AS aantal_behandelingen,
+                SUM(ub.prijs) AS totaalbedrag,
+                MIN(t.datum) AS eerste_datum,
+                MAX(t.datum) AS laatste_datum
+            FROM uitgevoerde_behandelingen ub
+            INNER JOIN afspraken a ON a.id = ub.afspraak_id
+            INNER JOIN tijdsloten t ON t.id = a.tijdslot_id
+            INNER JOIN patienten p ON p.id = a.patient_id
+            INNER JOIN users u ON u.id = p.user_id
+            WHERE ub.factuur_id IS NULL
+            GROUP BY p.id, u.name
+            ORDER BY u.name'
+        );
+    }
 }
