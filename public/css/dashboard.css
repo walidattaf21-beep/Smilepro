@@ -235,7 +235,109 @@
     }
 }
 
+/* Een tijdslot als link (vrije tijden): de hele kaart is aanklikbaar */
+.tijdslot-link {
+    color: inherit;
+    text-decoration: none;
+    transition: border-color var(--duration-fast) ease;
+}
+
+.tijdslot-link:hover {
+    border-color: var(--accent);
+}
+
+.tijdslot-link:hover .tijdslot-tijd {
+    color: var(--accent);
+}
+
+/* ---------- Kopje boven een blok in het dashboard ---------- */
+.blok-titel {
+    margin-bottom: var(--space-m);
+    font-size: 1.375rem;
+}
+
+.melding a {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* ---------- Afspraak maken: het gekozen moment ---------- */
+.gekozen-moment {
+    display: grid;
+    gap: var(--space-s);
+    margin: 0 0 var(--space-xl);
+    padding-bottom: var(--space-l);
+    border-bottom: 1px dashed var(--border-rule);
+}
+
+.gekozen-moment div {
+    display: grid;
+    gap: var(--space-2xs);
+}
+
+.gekozen-moment dt {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.gekozen-moment dd {
+    margin: 0;
+    font-weight: 700;
+}
+
+.gekozen-dag::first-letter {
+    text-transform: uppercase;
+}
+
+/* ---------- Komende afspraken op het dashboard van de patiënt ---------- */
+.afspraken-lijst {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px dashed var(--border-rule);
+}
+
+.afspraak-regel {
+    display: grid;
+    gap: var(--space-2xs);
+    padding: var(--space-m) 0;
+    border-bottom: 1px dashed var(--border-rule);
+}
+
+.afspraak-moment {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-s);
+    font-weight: 700;
+}
+
+.afspraak-dag::first-letter {
+    text-transform: uppercase;
+}
+
+.afspraak-tijd {
+    font-variant-numeric: tabular-nums;
+}
+
+.afspraak-bij {
+    color: var(--text-muted);
+}
+
+@media (min-width: 640px) {
+    .gekozen-moment {
+        grid-template-columns: 2fr 1fr 1fr;
+    }
+
+    /* Moment links, behandeling rechts op één regel */
+    .afspraak-regel {
+        grid-template-columns: 16rem 1fr;
+        align-items: baseline;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
+    .tijdslot-link,
     .dashboard-menu a,
     .tegel,
     .tegel-titel span {

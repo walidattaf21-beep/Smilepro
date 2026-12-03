@@ -2,18 +2,26 @@
 
 namespace App\Http\Controllers;
 
+use App\Providers\Afspraken\Create;
+use App\Providers\Afspraken\Store;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
-// Voorlopige pagina's: de echte functionaliteit volgt in de PBI's voor afspraken.
 class AfspraakController extends Controller
 {
-    public function index(): View
+    // create heeft wel een provider: het gekozen tijdslot moet eerst uit de database gehaald en gecontroleerd worden.
+    public function create(int $tijdslot): View|RedirectResponse
     {
-        return view('afspraken.index');
+        $create = new Create();
+
+        return $create->create($tijdslot);
     }
 
-    public function create(): View
+    public function store(Request $request): RedirectResponse
     {
-        return view('afspraken.create');
+        $store = new Store();
+
+        return $store->store($request);
     }
 }

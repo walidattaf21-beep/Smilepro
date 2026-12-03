@@ -8,7 +8,7 @@
 | Elke rol ziet in het dashboardmenu en op de dashboardpagina alleen de
 | onderdelen die bij die rol horen. Een nieuw onderdeel voeg je hier toe:
 |   route  = naam van de route in routes/web.php
-|   actief = routes waarbij de menulink blauw wordt (* = alles wat zo begint)
+|   actief = route(s) waarbij de menulink blauw wordt (* = alles wat zo begint)
 |   titel  = tekst in het menu en op de tegel
 |   tekst  = korte uitleg op de tegel
 |
@@ -22,7 +22,7 @@ return [
         'patient' => [
             [
                 'route' => 'vrije-tijden.index',
-                'actief' => 'vrije-tijden.*',
+                'actief' => ['vrije-tijden.*', 'afspraken.*'],
                 'titel' => 'Vrije tijden',
                 'tekst' => 'Bekijk wanneer een tandarts nog tijd voor u heeft.',
             ],

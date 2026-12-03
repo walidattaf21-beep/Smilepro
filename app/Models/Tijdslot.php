@@ -54,4 +54,26 @@ class Tijdslot extends Model
     {
         return DB::select('CALL sp_get_vrije_tijdsloten(?, ?)', [$nu->format('Y-m-d'), $nu->format('H:i:s')]);
     }
+
+    /**
+     * Eén tijdslot met de naam van de tandarts en het id van de afspraak (NULL = nog vrij).
+     * Geeft null terug als het tijdslot niet (meer) bestaat.
+     */
+    public static function getTijdslotMetAfspraak(int $tijdslotId): ?object
+    {
+        return DB::selectOne(
+            "SELECT
+                t.id,
+                t.datum,
+                TIME_FORMAT(t.begintijd, '%H:%i') AS begintijd,
+                TIME_FORMAT(t.eindtijd, '%H:%i') AS eindtijd,
+                u.name AS tandarts,
+                a.id AS afspraak_id
+            FROM tijdsloten t
+            INNER JOIN users u ON u.id = t.tandarts_id
+            LEFT JOIN afspraken a ON a.tijdslot_id = t.id
+            WHERE t.id = ?",
+            [$tijdslotId]
+        );
+    }
 }
