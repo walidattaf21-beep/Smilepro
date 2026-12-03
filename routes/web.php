@@ -7,6 +7,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\RegistratieController;
 use App\Http\Controllers\SessieController;
+use App\Http\Controllers\UitgevoerdeBehandelingController;
 use App\Http\Controllers\VrijeTijdController;
 use Illuminate\Support\Facades\Route;
 
@@ -41,4 +42,9 @@ Route::middleware(['auth', 'rol:tandarts'])->group(function () {
     Route::get('/agenda', [AgendaController::class, 'index'])->name('agenda.index');
     Route::get('/beschikbaarheid', [BeschikbaarheidController::class, 'create'])->name('beschikbaarheid.create');
     Route::post('/beschikbaarheid', [BeschikbaarheidController::class, 'store'])->name('beschikbaarheid.store');
+    Route::get('/behandeling-registreren/{afspraak}', [UitgevoerdeBehandelingController::class, 'create'])
+        ->whereNumber('afspraak')
+        ->name('uitgevoerde-behandelingen.create');
+    Route::post('/behandeling-registreren', [UitgevoerdeBehandelingController::class, 'store'])
+        ->name('uitgevoerde-behandelingen.store');
 });

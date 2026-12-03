@@ -52,6 +52,11 @@ class Index
             ]);
         }
 
+        // Alleen bij een afspraak die al begonnen is, kan de tandarts een behandeling registreren
+        foreach ($tijdsloten as $tijdslot) {
+            $tijdslot->isBegonnen = Carbon::parse($tijdslot->datum . ' ' . $tijdslot->begintijd)->isPast();
+        }
+
         // Een lege week is geen fout: de view toont dan een uitleg met een link naar Beschikbaarheid
         return view('agenda.index', $week + [
             'dagen' => collect($tijdsloten)->groupBy('datum'),
