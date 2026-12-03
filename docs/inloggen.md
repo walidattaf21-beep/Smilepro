@@ -13,8 +13,8 @@ Als gebruiker (patiënt, tandarts of assistent) wil ik veilig kunnen inloggen, z
 Scenario: Inloggen (happy)
   Gegeven ik heb een account
   Wanneer ik inlog met het juiste e-mailadres en wachtwoord
-  Dan kom ik op mijn dashboard met de melding "U bent ingelogd."
-  En zie ik mijn naam en "Uitloggen" in de header
+  Dan kom ik op de homepagina met de melding "U bent ingelogd."
+  En zie ik mijn naam, "Mijn dashboard" en "Uitloggen" in de header
 
 Scenario: Fout wachtwoord of onbekend e-mailadres (unhappy)
   Gegeven ik vul een fout wachtwoord of een e-mailadres zonder account in
@@ -35,7 +35,7 @@ Scenario: Te veel inlogpogingen (unhappy)
 Scenario: Terug naar de gevraagde pagina (happy)
   Gegeven ik ben niet ingelogd en klik op "Afspraak maken"
   Wanneer ik daarna inlog als patiënt
-  Dan kom ik op de pagina met de vrije tijden in plaats van op het dashboard
+  Dan kom ik op de pagina met de vrije tijden in plaats van op de homepagina
 
 Scenario: Database niet bereikbaar (unhappy)
   Gegeven de databaseserver draait niet
@@ -48,7 +48,7 @@ Scenario: Database niet bereikbaar (unhappy)
 
 ## Database
 
-Geen nieuwe tabel. `Auth::attempt()` zoekt in `users` op `email` (UNIQUE, NOT NULL) en vergelijkt het wachtwoord met de bcrypt-hash in `password`. De kolom `rol` (ENUM patient, tandarts, assistent) bepaalt daarna welk dashboard je ziet.
+Geen nieuwe tabel. `Auth::attempt()` zoekt in `users` op `email` (UNIQUE, NOT NULL) en vergelijkt het wachtwoord met de bcrypt-hash in `password`. De kolom `rol` (ENUM patient, tandarts, assistent) bepaalt welk dashboard je ziet als je via "Mijn dashboard" naar je dashboard gaat.
 
 - **Geen stored procedure:** `Auth::attempt()` zoekt, vergelijkt de hash en start de sessie in één veilige stap.
 
@@ -60,8 +60,8 @@ Testaccounts (na `php artisan db:seed`): `sanne@smilepro.test` (tandarts), `lott
 
 | Nr | Scenario | Stappen | Testdata (situatie) | Verwacht resultaat | Werkelijk resultaat | Geslaagd ja/nee | Opmerking |
 |----|----------|---------|---------------------|--------------------|---------------------|-----------------|-----------|
-| 1 | Inloggen (happy) | Klik op "Inloggen" en log in als tandarts | sanne@smilepro.test / Welkom123 | Dashboard van de tandarts met "U bent ingelogd." Naam en "Uitloggen" in de header. | | | |
-| 2 | Andere rollen (happy) | Log in als assistent en als patiënt | Eigen accounts | Elke rol ziet zijn eigen dashboard en menu. | | | |
+| 1 | Inloggen (happy) | Klik op "Inloggen" en log in als tandarts | sanne@smilepro.test / Welkom123 | De homepagina met "U bent ingelogd." In de header je naam, "Mijn dashboard" en "Uitloggen". Klik op "Mijn dashboard": het dashboard van de tandarts. | | | |
+| 2 | Andere rollen (happy) | Log in als assistent en als patiënt | Eigen accounts | Na het inloggen de homepagina; via "Mijn dashboard" ziet elke rol zijn eigen dashboard en menu. | | | |
 | 3 | Fout wachtwoord (unhappy) | Log in met een bestaand e-mailadres en een fout wachtwoord | Wachtwoord "fout" | "Het e-mailadres of het wachtwoord klopt niet." E-mailadres blijft ingevuld, wachtwoord is leeg. | | | |
 | 4 | Onbekend e-mailadres (unhappy) | Log in met een e-mailadres zonder account | niemand@test.nl | Precies dezelfde melding als bij test 3. | | | Bewust, zie verdediging |
 | 5 | Lege velden (unhappy) | Klik op "Inloggen" zonder iets in te vullen | Leeg | "Vul uw e-mailadres in." en "Vul uw wachtwoord in." | | | |
@@ -89,7 +89,7 @@ Vul hier na het testen in:
 2. Het formulier doet een POST naar `/inloggen` → `SessieController@store` → `app/Providers/Sessies/Store.php`.
 3. `store()` controleert de invoer met `validate()` en kijkt met `RateLimiter` of er te veel pogingen zijn.
 4. `Auth::attempt()` zoekt de gebruiker en vergelijkt de hash (in een try/catch voor databasefouten).
-5. Gelukt: `session()->regenerate()` en `redirect()->intended(route('dashboard'))`. Mislukt: poging tellen en terug met een melding.
+5. Gelukt: `session()->regenerate()` en `redirect()->intended(route('home'))`. Mislukt: poging tellen en terug met een melding.
 
 ### 2. Keuzes onderbouwd
 
@@ -104,7 +104,10 @@ Vul hier na het testen in:
 `Auth::attempt()` haalt de hash uit `users` en vergelijkt die met `Hash::check()`. Het echte wachtwoord wordt nergens opgeslagen.
 
 **Wat doet `redirect()->intended()`?**
-De `auth`-middleware onthoudt de pagina die een gast wilde openen. Na het inloggen gaat hij daarheen; anders naar het dashboard.
+De `auth`-middleware onthoudt de pagina die een gast wilde openen. Na het inloggen gaat hij daarheen; anders naar de homepagina.
+
+**Waarom na het inloggen naar de homepagina en niet meteen naar het dashboard?**
+Iemand die inlogt, wil niet altijd meteen aan het werk; vanaf de homepagina kan hij kiezen. In de header staat "Mijn dashboard", dus het dashboard is één klik verder. Wilde hij een beveiligde pagina openen, dan brengt `intended()` hem daar direct naartoe.
 
 **Waarom staat de inlogroute in de groep `guest`?**
 Een ingelogde gebruiker hoeft niet nog een keer in te loggen en wordt naar zijn dashboard gestuurd.
