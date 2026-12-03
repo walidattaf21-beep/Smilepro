@@ -38,6 +38,7 @@ Route::middleware(['auth', 'rol:patient'])->group(function () {
         ->whereNumber('tijdslot')
         ->name('afspraken.create');
     Route::post('/afspraken', [AfspraakController::class, 'store'])->name('afspraken.store');
+    Route::get('/mijn-facturen', [FactuurController::class, 'index'])->name('facturen.index');
 });
 
 // Alleen voor tandartsen (middleware ControleerRol); een andere rol krijgt foutcode 403.

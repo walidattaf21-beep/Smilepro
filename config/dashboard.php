@@ -26,6 +26,12 @@ return [
                 'titel' => 'Vrije tijden',
                 'tekst' => 'Bekijk wanneer een tandarts nog tijd voor u heeft.',
             ],
+            [
+                'route' => 'facturen.index',
+                'actief' => 'facturen.index',
+                'titel' => 'Mijn facturen',
+                'tekst' => 'Bekijk uw facturen en of ze al betaald zijn.',
+            ],
         ],
 
         'tandarts' => [

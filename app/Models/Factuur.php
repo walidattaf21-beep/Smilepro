@@ -50,4 +50,27 @@ class Factuur extends Model
             ORDER BY f.vervaldatum, f.factuurnummer"
         );
     }
+
+    /**
+     * Alle facturen van één patiënt, nieuwste eerst, met het aantal behandelingen per factuur.
+     */
+    public static function getVanPatient(int $patientId): array
+    {
+        return DB::select(
+            'SELECT
+                f.id,
+                f.factuurnummer,
+                f.factuurdatum,
+                f.vervaldatum,
+                f.totaalbedrag,
+                f.status,
+                COUNT(ub.id) AS aantal_behandelingen
+            FROM facturen f
+            LEFT JOIN uitgevoerde_behandelingen ub ON ub.factuur_id = f.id
+            WHERE f.patient_id = ?
+            GROUP BY f.id, f.factuurnummer, f.factuurdatum, f.vervaldatum, f.totaalbedrag, f.status
+            ORDER BY f.factuurdatum DESC, f.factuurnummer DESC',
+            [$patientId]
+        );
+    }
 }
