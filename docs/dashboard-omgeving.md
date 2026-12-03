@@ -37,7 +37,7 @@ Geen wijziging. De naam in de welkomstekst komt uit de tabel `users` via `Auth::
 | 2 | Naar het dashboard na registreren (happy) | Maak een nieuw account aan via "Registreren" | Een e-mailadres dat nog niet bestaat | Je komt op `/dashboard` met de melding "Uw account is aangemaakt. U bent nu ingelogd." | | | |
 | 3 | Link in de header | Klik als ingelogde gebruiker op de homepagina op "Mijn dashboard" | Ingelogd | Je komt op je dashboard. | | | |
 | 4 | Dashboard zonder inloggen (unhappy) | Log uit en typ `/dashboard` in de adresbalk. Log daarna in. | Niet ingelogd | Je komt eerst op de inlogpagina. Na het inloggen kom je op het dashboard. | | | |
-| 5 | Responsive | Open het dashboard op 375px en op 1280px breed | Ingelogd | Mobiel: het menu staat als rij knoppen boven de inhoud, geen horizontale scrollbalk op de pagina. Desktop: het menu staat als kolom links en blijft staan tijdens het scrollen. De footer staat onderaan het scherm, ook als de pagina kort is. | | | |
+| 5 | Responsive | Open het dashboard op 375px en op 1280px breed | Ingelogd | Mobiel: het menu staat als knoppen boven de inhoud (zo nodig op twee regels), geen horizontale scrollbalk op de pagina. Desktop: het menu staat als kolom links en blijft staan tijdens het scrollen. De footer staat onderaan het scherm, ook als de pagina kort is. | | | |
 
 ### Afwijkingen en verbeterpunten
 
@@ -76,7 +76,7 @@ De `auth`-middleware stuurt hem naar de route `login`.
 Daar komt alles terecht wat een onderliggende view met `@push('styles')` aanlevert, hier de link naar `dashboard.css`.
 
 **Hoe is het menu responsive?**
-Mobiel: een rij knoppen met `overflow-x: auto`, dus je kunt opzij scrollen als ze niet passen. Vanaf 960px maakt de media query er een kolom van met `grid-template-columns: 13rem 1fr`.
+Mobiel: knoppen naast elkaar met `flex-wrap: wrap`, dus past het niet op één regel, dan lopen ze door op de volgende. Vanaf 960px maakt de media query er een kolom van met `grid-template-columns: 13rem minmax(0, 1fr)`. `minmax(0, 1fr)` zorgt dat een brede tabel of lange tekst de kolom niet breder maakt dan het scherm.
 
 **Waarom staat de footer nu altijd onderaan?**
 `body` is een flex-kolom met `min-height: 100vh` en `main` heeft `flex: 1`, dus de inhoud vult de ruimte op.
