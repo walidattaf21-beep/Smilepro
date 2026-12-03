@@ -176,6 +176,7 @@ main {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: var(--space-xs); /* ruimte tussen tekst en een pijltje */
     min-height: 3rem; /* groot genoeg om op een telefoon aan te tikken */
     padding: var(--space-s) var(--space-l);
     border: 2px solid var(--accent);

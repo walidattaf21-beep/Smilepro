@@ -7,21 +7,23 @@
    ============================================================= */
 
 /* ---------- Omgeving: menu en inhoud ---------- */
+/* minmax(0, 1fr): de kolom wordt nooit breder dan het scherm, ook niet door de rij menuknoppen */
 .dashboard {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-xl);
     padding-top: var(--space-xl);
     padding-bottom: var(--space-3xl);
 }
 
-/* Op mobiel staat het menu als een rij tabs bovenaan; past het niet, dan scroll je opzij */
+/* Op mobiel staat het menu als knoppen bovenaan; past het niet op één regel, dan op twee */
 .dashboard-menu ul {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--space-xs);
     margin: 0;
-    padding: 0 0 var(--space-xs);
+    padding: 0;
     list-style: none;
-    overflow-x: auto;
 }
 
 .dashboard-menu a {
@@ -154,7 +156,7 @@
 /* Vanaf 960px: menu als kolom links naast de inhoud */
 @media (min-width: 960px) {
     .dashboard {
-        grid-template-columns: 13rem 1fr;
+        grid-template-columns: 13rem minmax(0, 1fr);
         align-items: start;
         gap: var(--space-3xl);
         padding-top: var(--space-2xl);
@@ -169,8 +171,6 @@
     .dashboard-menu ul {
         flex-direction: column;
         gap: var(--space-2xs);
-        padding: 0;
-        overflow: visible;
     }
 
     .dashboard-menu a {
@@ -332,6 +332,69 @@
     /* Moment links, behandeling rechts op één regel */
     .afspraak-regel {
         grid-template-columns: 16rem 1fr;
+        align-items: baseline;
+    }
+}
+
+/* ---------- Agenda van de tandarts ---------- */
+.week-navigatie {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-top: var(--space-l);
+}
+
+.agenda {
+    display: grid;
+    gap: var(--space-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Mobiel: tijd boven de afspraak; vanaf 640px tijd links in een vaste kolom */
+.agenda-regel {
+    display: grid;
+    gap: var(--space-2xs);
+    padding: var(--space-s) var(--space-m);
+    border-radius: var(--radius-sm);
+}
+
+.agenda-bezet {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-left: 4px solid var(--accent);
+}
+
+/* Vrij: alleen een stippellijn, zodat de afspraken opvallen */
+.agenda-vrij {
+    border: 1px dashed var(--border-rule);
+    color: var(--text-muted);
+}
+
+.agenda-tijd {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.agenda-afspraak {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2xs) var(--space-m);
+}
+
+.agenda-patient {
+    font-weight: 700;
+}
+
+.agenda-behandeling {
+    color: var(--text-muted);
+}
+
+@media (min-width: 640px) {
+    .agenda-regel {
+        grid-template-columns: 9rem 1fr;
         align-items: baseline;
     }
 }
