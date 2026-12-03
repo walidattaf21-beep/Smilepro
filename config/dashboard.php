@@ -19,7 +19,14 @@
 
 return [
     'menu' => [
-        'patient' => [],
+        'patient' => [
+            [
+                'route' => 'vrije-tijden.index',
+                'actief' => 'vrije-tijden.*',
+                'titel' => 'Vrije tijden',
+                'tekst' => 'Bekijk wanneer een tandarts nog tijd voor u heeft.',
+            ],
+        ],
 
         'tandarts' => [
             [
