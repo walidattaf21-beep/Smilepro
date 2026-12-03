@@ -537,7 +537,7 @@
     .tabel th,
     .tabel td {
         display: table-cell;
-        padding: var(--space-s) var(--space-m);
+        padding: var(--space-s);
         border-bottom: 1px solid var(--border-subtle);
         text-align: left;
         vertical-align: top;
@@ -666,9 +666,39 @@
         width: auto;
     }
 
+    /* Eerste en laatste kolom wat verder van de rand */
+    .tabel th:first-child,
+    .tabel td:first-child {
+        padding-left: var(--space-m);
+    }
+
+    .tabel th:last-child,
+    .tabel td:last-child {
+        padding-right: var(--space-m);
+    }
+
     /* Rijen met een knop: tekst en knop op dezelfde hoogte */
     .tabel-met-acties th,
     .tabel-met-acties td {
         vertical-align: middle;
     }
+}
+
+/* ---------- Statuslabel in een tabel (behandelingen, facturen) ---------- */
+.status {
+    display: inline-block;
+    padding: 0.125rem var(--space-xs);
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-open {
+    color: var(--accent);
+    background: var(--accent-soft);
+}
+
+.tabel-telling a {
+    color: var(--accent);
 }
