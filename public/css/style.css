@@ -513,6 +513,11 @@ main {
     border-radius: var(--radius-md);
 }
 
+/* Breder paneel voor een formulier met meer velden (registreren als patiënt) */
+.formulier-paneel-breed {
+    max-width: 40rem;
+}
+
 .formulier-intro {
     margin-top: var(--space-s);
     color: var(--text-muted);
@@ -528,6 +533,31 @@ main {
 .veld {
     display: grid;
     gap: var(--space-xs);
+}
+
+/* Groep velden die bij elkaar horen, met een kopje (legend) erboven */
+.veldgroep {
+    display: grid;
+    gap: var(--space-l);
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.veldgroep legend {
+    width: 100%;
+    margin-bottom: var(--space-l);
+    padding: 0 0 var(--space-xs); /* een legend heeft standaard een beetje padding links */
+    border-bottom: 1px dashed var(--border-rule);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+/* Twee velden naast elkaar (vanaf 640px, zie media queries) */
+.veld-rij {
+    display: grid;
+    gap: var(--space-l);
 }
 
 .veld label {
@@ -594,6 +624,11 @@ main {
 @media (min-width: 640px) {
     .knoppen {
         flex-direction: row;
+    }
+
+    /* Postcode smal, woonplaats breed */
+    .veld-rij {
+        grid-template-columns: 1fr 2fr;
     }
 }
 

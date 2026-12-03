@@ -7,6 +7,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -51,5 +52,14 @@ class User extends Authenticatable
     public function getRolNaam(): string
     {
         return self::ROLNAMEN[$this->rol] ?? 'Onbekend';
+    }
+
+    /**
+     * De patiëntgegevens bij dit account (alleen bij de rol patiënt).
+     * Gebruik: $gebruiker->patient->id
+     */
+    public function patient(): HasOne
+    {
+        return $this->hasOne(Patient::class);
     }
 }
