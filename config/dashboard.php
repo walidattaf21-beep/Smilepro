@@ -30,6 +30,12 @@ return [
 
         'tandarts' => [
             [
+                'route' => 'agenda.index',
+                'actief' => 'agenda.*',
+                'titel' => 'Agenda',
+                'tekst' => 'Bekijk per week uw afspraken en vrije tijden.',
+            ],
+            [
                 'route' => 'beschikbaarheid.create',
                 'actief' => 'beschikbaarheid.*',
                 'titel' => 'Beschikbaarheid',
