@@ -51,14 +51,14 @@ Draai na het binnenhalen van deze branch: `php artisan migrate` en `php artisan 
 
 | Nr | Scenario | Stappen | Testdata (situatie) | Verwacht resultaat | Werkelijk resultaat | Geslaagd ja/nee | Opmerking |
 |----|----------|---------|---------------------|--------------------|---------------------|-----------------|-----------|
-| 1 | Dashboard patiënt (happy) | Registreer een nieuw account | Een nieuw account | In de balk staat onder je naam "Patiënt" (vanaf 1200px breed). In de tabel `users` staat bij dit account `rol = patient`. | | | |
+| 1 | Dashboard patiënt (happy) | Registreer een nieuw account | Een nieuw account | In het menu links staat "PATIËNT" boven de onderdelen, en in de balk onder je naam "Patiënt". In de tabel `users` staat bij dit account `rol = patient`. | | | |
 | 2 | Dashboard tandarts (happy) | Log in als tandarts | Een account met de rol tandarts uit de seeder | Boven het menu staat "TANDARTS". Je ziet alleen de onderdelen voor tandartsen. | | | |
 | 3 | Dashboard assistent (happy) | Log in als assistent | Een account met de rol assistent uit de seeder | Boven het menu staat "ASSISTENT". Je ziet alleen de onderdelen voor assistenten. | | | |
 | 4 | Pagina van een andere rol (unhappy) | Log in als patiënt en typ het adres van een tandartspagina in, bijvoorbeeld `/agenda` | Ingelogd als patiënt | Foutcode 403, de kop "Geen toegang" en de melding "U heeft geen toegang tot deze pagina. Deze pagina hoort bij een andere rol." Er is geen agenda te zien. De knop "Naar mijn dashboard" werkt. | | | `/agenda` bestaat zodra de PBI Agenda bekijken in dev staat |
 | 5 | Pagina van een rol als gast (unhappy) | Log uit en typ `/agenda` in | Niet ingelogd | Je wordt naar de inlogpagina gestuurd (eerst inloggen, daarna pas de rolcontrole). | | | |
 | 6 | Rol nog zonder onderdelen (unhappy) | Haal in `config/dashboard.php` alle onderdelen bij één rol weg en log in met die rol | Een rol met een lege lijst | De melding "Voor uw rol staan nog geen onderdelen klaar." Zet de onderdelen daarna terug. | | | |
 | 7 | Rol in de database (unhappy, database) | Voer uit: `UPDATE users SET rol = 'directeur' WHERE id = 1;` | Een rol die niet bestaat | MySQL weigert de waarde ("Data truncated for column 'rol'"), de rol blijft ongewijzigd. | | | |
-| 8 | Responsive | Open het dashboard als tandarts op 375px en op 1280px breed | Ingelogd | Mobiel: tegels onder elkaar en het menu onder het logo. Vanaf 640px staan de tegels in twee kolommen, vanaf 960px in drie. Desktop: het menu staat in de balk naast het logo, je naam en rol rechts. | | | |
+| 8 | Responsive | Open het dashboard als tandarts op 375px en op 1280px breed | Ingelogd | Mobiel: tegels onder elkaar en het menu onder het logo. Vanaf 640px staan de tegels in twee kolommen, vanaf 960px in drie. Desktop: het menu staat links met de rol erboven, je naam en rol rechts in de balk. | | | |
 
 ### Afwijkingen en verbeterpunten
 
