@@ -3,7 +3,6 @@
 @section('title', 'Factuur aanmaken')
 
 @section('dashboard')
-    <p class="label">Facturen</p>
     <h1 class="pagina-titel">Factuur aanmaken</h1>
     <p class="dashboard-intro">Patiënten met behandelingen die nog niet op een factuur staan. Eén factuur bevat alle open behandelingen van die patiënt.</p>
 

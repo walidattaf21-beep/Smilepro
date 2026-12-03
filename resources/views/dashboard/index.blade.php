@@ -3,7 +3,6 @@
 @section('title', 'Mijn dashboard')
 
 @section('dashboard')
-    <p class="label">Dashboard {{ $rolNaam }}</p>
     <h1 class="pagina-titel">Welkom, {{ Auth::user()->name }}.</h1>
     <p class="dashboard-intro">Kies hieronder of in het menu wat u wilt doen.</p>
 

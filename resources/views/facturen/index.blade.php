@@ -3,7 +3,6 @@
 @section('title', 'Mijn facturen')
 
 @section('dashboard')
-    <p class="label">Facturen</p>
     <h1 class="pagina-titel">Mijn facturen</h1>
     <p class="dashboard-intro">Uw facturen van SmilePro, de nieuwste bovenaan.</p>
 

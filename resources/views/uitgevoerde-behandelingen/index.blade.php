@@ -3,7 +3,6 @@
 @section('title', 'Behandelingen')
 
 @section('dashboard')
-    <p class="label">Behandelingen</p>
     <h1 class="pagina-titel">Behandelingenoverzicht</h1>
     <p class="dashboard-intro">Alle behandelingen die de tandartsen hebben uitgevoerd, de nieuwste bovenaan.</p>
 

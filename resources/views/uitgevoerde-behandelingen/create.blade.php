@@ -3,7 +3,6 @@
 @section('title', 'Behandeling registreren')
 
 @section('dashboard')
-    <p class="label">Agenda</p>
     <h1 class="pagina-titel">Behandeling registreren</h1>
     <p class="dashboard-intro">Leg vast wat u bij deze afspraak heeft gedaan. Dit komt in het dossier van de patiënt en op de factuur.</p>
 
