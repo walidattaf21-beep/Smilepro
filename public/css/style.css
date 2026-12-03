@@ -593,6 +593,17 @@ main {
     border: 2px solid var(--danger);
 }
 
+.veld textarea {
+    min-height: 6rem;
+    resize: vertical;
+}
+
+/* "(niet verplicht)" achter een label */
+.veld-optioneel {
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
 .veld-hulp {
     color: var(--text-muted);
     font-size: 0.9375rem;
