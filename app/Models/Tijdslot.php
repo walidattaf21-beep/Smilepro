@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
 // Laravel zou zelf de tabel "tijdslots" zoeken, daarom geven we de naam op.
@@ -42,5 +43,15 @@ class Tijdslot extends Model
                 Tijdslot::create($tijdslot);
             }
         });
+    }
+
+    /**
+     * Alle tijdsloten vanaf nu waar nog geen afspraak aan hangt, met de naam van de tandarts.
+     * De query staat in de stored procedure sp_get_vrije_tijdsloten (LEFT JOIN met afspraken).
+     * PHP geeft "nu" mee, zodat de database en de applicatie dezelfde klok gebruiken.
+     */
+    public static function getVrijeTijdsloten(Carbon $nu): array
+    {
+        return DB::select('CALL sp_get_vrije_tijdsloten(?, ?)', [$nu->format('Y-m-d'), $nu->format('H:i:s')]);
     }
 }
