@@ -76,4 +76,13 @@ class Tijdslot extends Model
             [$tijdslotId]
         );
     }
+
+    /**
+     * De agenda van één tandarts tussen twee datums: alle tijdsloten, met de afspraak als die er is.
+     * De query staat in de stored procedure sp_get_agenda.
+     */
+    public static function getAgenda(int $tandartsId, string $van, string $tot): array
+    {
+        return DB::select('CALL sp_get_agenda(?, ?, ?)', [$tandartsId, $van, $tot]);
+    }
 }
