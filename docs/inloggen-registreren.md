@@ -76,17 +76,17 @@ Voor de tests: maak met "Registreren" eerst één testaccount aan. SQL voer je u
 
 | Nr | Scenario | Stappen | Testdata (situatie) | Verwacht resultaat | Werkelijk resultaat | Geslaagd ja/nee | Opmerking |
 |----|----------|---------|---------------------|--------------------|---------------------|-----------------|-----------|
-| 1 | Registreren (happy) | Klik in de header op "Registreren", vul alles in en klik op "Account aanmaken" | Een e-mailadres dat nog niet in `users` staat, wachtwoord van 8+ tekens, twee keer gelijk | Je gaat naar de homepagina met de melding "Uw account is aangemaakt. U bent nu ingelogd." In de header staan je naam en "Uitloggen". In `users` staat één nieuwe regel. | | | |
+| 1 | Registreren (happy) | Klik in de header op "Registreren", vul alles in en klik op "Account aanmaken" | Een e-mailadres dat nog niet in `users` staat, wachtwoord van 8+ tekens, twee keer gelijk | Je gaat naar je dashboard met de melding "Uw account is aangemaakt. U bent nu ingelogd." In de header staan je naam en "Uitloggen". In `users` staat één nieuwe regel. | | | |
 | 2 | Registreren met lege velden (unhappy) | Klik op "Account aanmaken" zonder iets in te vullen | Alle velden leeg | Je blijft op de registratiepagina. Bij de velden staan "Vul uw naam in.", "Vul uw e-mailadres in." en "Kies een wachtwoord." Er is niets opgeslagen. | | | |
 | 3 | Registreren met ongeldige invoer (unhappy) | Vul een e-mailadres zonder @ in en een wachtwoord van 4 tekens | Ongeldig e-mailadres, te kort wachtwoord | De meldingen "Vul een geldig e-mailadres in." en "Het wachtwoord moet minimaal 8 tekens lang zijn." De ingevulde naam en het e-mailadres blijven staan, de wachtwoordvelden zijn leeg. | | | |
 | 4 | Wachtwoorden verschillen (unhappy) | Vul bij "Herhaal wachtwoord" iets anders in dan bij "Wachtwoord" | Twee verschillende wachtwoorden | De melding "De twee wachtwoorden zijn niet hetzelfde." Er is niets opgeslagen. | | | |
 | 5 | E-mailadres bestaat al (unhappy) | Log uit en registreer opnieuw met het e-mailadres van test 1, maar dan met hoofdletters | Een e-mailadres dat al bij een ander account hoort | De melding "Dit e-mailadres is al in gebruik." In `users` staat dat adres nog steeds maar één keer. | | | |
-| 6 | Inloggen (happy) | Klik op "Inloggen" en log in met het account van test 1 | Juist e-mailadres en wachtwoord | Je gaat naar de homepagina met de melding "U bent ingelogd." In de header staan je naam en "Uitloggen". | | | |
+| 6 | Inloggen (happy) | Klik op "Inloggen" en log in met het account van test 1 | Juist e-mailadres en wachtwoord | Je gaat naar je dashboard met de melding "U bent ingelogd." In de header staan je naam en "Uitloggen". | | | |
 | 7 | Fout wachtwoord of onbekend e-mailadres (unhappy) | Log in met een fout wachtwoord, en daarna met een e-mailadres zonder account | Bestaand e-mailadres met fout wachtwoord; onbekend e-mailadres | Beide keren dezelfde melding: "Het e-mailadres of het wachtwoord klopt niet." Het e-mailadres blijft ingevuld. | | | Zelfde melding is bewust, zie verdediging |
 | 8 | Inloggen met lege velden (unhappy) | Klik op "Inloggen" zonder iets in te vullen | Beide velden leeg | De meldingen "Vul uw e-mailadres in." en "Vul uw wachtwoord in." | | | |
 | 9 | Te veel inlogpogingen (unhappy) | Log 6 keer achter elkaar in met hetzelfde e-mailadres en een fout wachtwoord | Steeds hetzelfde e-mailadres, steeds fout | Bij de 6e poging: "Te veel inlogpogingen. Probeer het over … seconden opnieuw." Na een minuut kun je weer inloggen. | | | |
-| 10 | Afspraak maken als gast (unhappy) | Log uit, klik op de homepagina op "Afspraak maken" en log daarna in | Niet ingelogd | Na de klik kom je op de inlogpagina. Na het inloggen kom je op de pagina "Afspraak maken", niet op home. Herhaal dit met "Mijn afspraken". | | | |
-| 11 | Inlogpagina terwijl je bent ingelogd | Typ terwijl je bent ingelogd `/inloggen` en `/registreren` in de adresbalk | Ingelogd | Je wordt teruggestuurd naar de homepagina. | | | |
+| 10 | Afspraak maken als gast (unhappy) | Log uit, klik op de homepagina op "Afspraak maken" en log daarna in | Niet ingelogd | Na de klik kom je op de inlogpagina. Na het inloggen kom je op de pagina "Afspraak maken", niet op het dashboard. Herhaal dit met "Mijn afspraken". | | | |
+| 11 | Inlogpagina terwijl je bent ingelogd | Typ terwijl je bent ingelogd `/inloggen` en `/registreren` in de adresbalk | Ingelogd | Je wordt doorgestuurd naar je dashboard. | | | |
 | 12 | Uitloggen | Klik in de header op "Uitloggen" en open daarna `/afspraken` | Ingelogd | Je gaat naar home met de melding "U bent uitgelogd." In de header staan weer "Inloggen" en "Registreren". `/afspraken` stuurt je naar de inlogpagina. | | | |
 | 13 | Databasefout (unhappy) | Stop MySQL in WAMP. Probeer dan in te loggen en te registreren. Open daarna `storage/logs/laravel.log`. | De databaseserver draait niet | Na een paar seconden zie je "Inloggen is op dit moment niet mogelijk. Probeer het later opnieuw." of "Uw account kon niet worden aangemaakt. Probeer het later opnieuw." Je ziet geen 500-pagina en geen SQL-tekst. In de log staan de technische fouten. | | | Start MySQL daarna weer |
 | 14 | Wachtwoord versleuteld | Open de tabel `users` in phpMyAdmin | Het account van test 1 | De kolom `password` begint met `$2y$` (bcrypt) en bevat niet het echte wachtwoord. | | | |
@@ -146,13 +146,13 @@ Versleuteld met bcrypt. In `User.php` staat de cast `'password' => 'hashed'`, du
 Anders kan iemand uitzoeken welke e-mailadressen een account hebben bij de praktijk. Dat is privacygevoelige informatie (AVG).
 
 **Wat doen de middleware `auth` en `guest`?**
-`auth` laat alleen ingelogde gebruikers door en stuurt gasten naar de route `login`. `guest` doet het omgekeerde, zodat een ingelogde gebruiker niet nog een keer de inlog- of registratiepagina krijgt.
+`auth` laat alleen ingelogde gebruikers door en stuurt gasten naar de route `login`. `guest` doet het omgekeerde: een ingelogde gebruiker wordt naar zijn dashboard gestuurd in plaats van nog een keer de inlog- of registratiepagina te krijgen.
 
 **Wat doet `@csrf`, en waarom is uitloggen een formulier met POST?**
 `@csrf` zet een geheime code in het formulier, zodat alleen formulieren van onze eigen site iets kunnen versturen. Was uitloggen een gewone link (GET), dan zou een andere site je ongemerkt kunnen uitloggen met bijvoorbeeld een plaatje.
 
 **Wat is `redirect()->intended()`?**
-Als een gast op "Afspraak maken" klikt, onthoudt Laravel die pagina. Na het inloggen stuurt `intended()` hem daarnaartoe. Is er niets onthouden, dan gaat hij naar home.
+Als een gast op "Afspraak maken" klikt, onthoudt Laravel die pagina. Na het inloggen stuurt `intended()` hem daarnaartoe. Is er niets onthouden, dan gaat hij naar zijn dashboard.
 
 **Waarom staat `validate()` bij registreren binnen de try?**
 De `unique`-regel stelt zelf een vraag aan de database. Valt die uit, dan komt er een `QueryException` en die moet ook netjes worden afgevangen. Een gewone invoerfout (`ValidationException`) wordt niet afgevangen en gaat gewoon terug naar het formulier.
