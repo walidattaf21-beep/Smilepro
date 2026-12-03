@@ -23,13 +23,16 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/uitloggen', [SessieController::class, 'destroy'])->name('logout');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-    Route::get('/afspraken', [AfspraakController::class, 'index'])->name('afspraken.index');
-    Route::get('/afspraken/maken', [AfspraakController::class, 'create'])->name('afspraken.create');
 });
 
 // Alleen voor patiënten (middleware ControleerRol); een andere rol krijgt foutcode 403.
 Route::middleware(['auth', 'rol:patient'])->group(function () {
     Route::get('/vrije-tijden', [VrijeTijdController::class, 'index'])->name('vrije-tijden.index');
+    // whereNumber: alleen een getal als tijdslot; anders toont Laravel de 404-pagina
+    Route::get('/afspraken/maken/{tijdslot}', [AfspraakController::class, 'create'])
+        ->whereNumber('tijdslot')
+        ->name('afspraken.create');
+    Route::post('/afspraken', [AfspraakController::class, 'store'])->name('afspraken.store');
 });
 
 // Alleen voor tandartsen (middleware ControleerRol); een andere rol krijgt foutcode 403.
