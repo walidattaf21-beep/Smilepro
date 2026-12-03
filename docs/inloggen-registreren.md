@@ -1,5 +1,7 @@
 # PBI Inloggen en registreren – testplan en verdediging
 
+> Inloggen en uitloggen hebben nu elk een eigen document: `docs/inloggen.md` en `docs/uitloggen.md`. Registreren als patiënt staat in `docs/registreren-als-patient.md`.
+
 ## PBI (aanname – leg naast de PBI in DevOps)
 
 **User story**
