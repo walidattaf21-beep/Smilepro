@@ -73,6 +73,26 @@
     margin-top: var(--space-xl);
 }
 
+/* Wit vlak om een formulier in het dashboard */
+.dashboard-paneel {
+    max-width: 36rem;
+    padding: var(--space-l);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+}
+
+/* Formulier in een paneel: geen extra ruimte bovenaan */
+.formulier-compact {
+    margin-top: 0;
+}
+
+@media (min-width: 768px) {
+    .dashboard-paneel {
+        padding: var(--space-xl);
+    }
+}
+
 /* ---------- Tegels op de dashboardpagina ----------
    Zelfde stijl als de afspraaklinks op de homepagina: lijn erboven, titel met pijltje */
 .tegels {
