@@ -41,8 +41,21 @@ return [
                 'titel' => 'Beschikbaarheid',
                 'tekst' => 'Geef aan op welke dagen en tijden u afspraken kunt aannemen.',
             ],
+            [
+                'route' => 'patienten.index',
+                'actief' => 'patienten.*',
+                'titel' => 'Patiënten',
+                'tekst' => 'Bekijk alle geregistreerde patiënten en hun gegevens.',
+            ],
         ],
 
-        'assistent' => [],
+        'assistent' => [
+            [
+                'route' => 'patienten.index',
+                'actief' => 'patienten.*',
+                'titel' => 'Patiënten',
+                'tekst' => 'Bekijk alle geregistreerde patiënten en hun gegevens.',
+            ],
+        ],
     ],
 ];
