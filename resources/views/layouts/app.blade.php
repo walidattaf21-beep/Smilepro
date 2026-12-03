@@ -29,14 +29,41 @@
 
             <nav class="hoofdmenu" aria-label="Hoofdmenu">
                 <ul>
+                    <li><a href="{{ route('home') }}#afspraken">Afspraken</a></li>
                     <li><a href="{{ route('home') }}#behandelingen">Behandelingen</a></li>
                     <li><a href="{{ route('home') }}#team">Ons team</a></li>
                 </ul>
             </nav>
+
+            <div class="account">
+                @auth
+                    <span class="account-naam">{{ Auth::user()->name }}</span>
+                    {{-- Uitloggen via POST met @csrf, zodat een andere site je niet ongemerkt kan uitloggen --}}
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="knop knop-klein knop-secundair">Uitloggen</button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}" class="account-link">Inloggen</a>
+                    <a href="{{ route('registreren') }}" class="knop knop-klein knop-primair">Registreren</a>
+                @endauth
+            </div>
         </div>
     </header>
 
     <main id="inhoud">
+        @if (session('succes'))
+            <div class="container">
+                <p class="flash flash-succes" role="status">{{ session('succes') }}</p>
+            </div>
+        @endif
+
+        @if (session('fout'))
+            <div class="container">
+                <p class="flash flash-fout" role="alert">{{ session('fout') }}</p>
+            </div>
+        @endif
+
         @yield('content')
     </main>
 

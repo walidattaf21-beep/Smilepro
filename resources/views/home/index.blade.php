@@ -14,8 +14,8 @@
                 </p>
 
                 <div class="knoppen">
-                    <a href="#behandelingen" class="knop knop-primair">Bekijk behandelingen</a>
-                    <a href="#team" class="knop knop-secundair">Maak kennis met het team</a>
+                    <a href="{{ route('afspraken.create') }}" class="knop knop-primair">Afspraak maken</a>
+                    <a href="#behandelingen" class="knop knop-secundair">Bekijk behandelingen</a>
                 </div>
             </div>
 
@@ -29,7 +29,38 @@
         </div>
     </section>
 
-    <section id="behandelingen" class="sectie sectie-wit">
+    <section id="afspraken" class="sectie sectie-wit">
+        <div class="container">
+            <div class="afspraken-kop">
+                <p class="label">Afspraken</p>
+                <h2>Regel uw afspraak online.</h2>
+                {{-- Alleen voor gasten: uitleg dat je hiervoor moet inloggen --}}
+                @guest
+                    <p class="afspraken-tekst">
+                        Om een afspraak te maken of uw afspraken te bekijken, logt u eerst in.
+                        Nog geen account? <a href="{{ route('registreren') }}">Registreer u hier</a>.
+                    </p>
+                @endguest
+            </div>
+
+            <ul class="afspraak-links">
+                <li>
+                    <a href="{{ route('afspraken.create') }}" class="afspraak-link">
+                        <span class="afspraak-link-titel">Afspraak maken <span aria-hidden="true">&rarr;</span></span>
+                        <span class="afspraak-link-tekst">Kies een behandeling en een moment dat u uitkomt.</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('afspraken.index') }}" class="afspraak-link">
+                        <span class="afspraak-link-titel">Mijn afspraken <span aria-hidden="true">&rarr;</span></span>
+                        <span class="afspraak-link-tekst">Bekijk uw geplande afspraken of annuleer er een.</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="behandelingen" class="sectie">
         <div class="container behandelingen-inhoud">
             <div>
                 <p class="label">Behandelingen</p>
@@ -60,7 +91,7 @@
         </div>
     </section>
 
-    <section id="team" class="sectie">
+    <section id="team" class="sectie sectie-wit">
         <div class="container team-inhoud">
             <div>
                 <p class="label">Ons team</p>
