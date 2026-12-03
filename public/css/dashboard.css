@@ -631,3 +631,44 @@
 .patient-link:hover {
     color: var(--accent);
 }
+
+/* ---------- Factuur aanmaken: knop in de tabel ---------- */
+/* Tekst alleen voor schermlezers (bijvoorbeeld een kolomkop boven knoppen) */
+.visueel-verborgen {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Mobiel: de knop over de hele breedte onderaan het kaartje */
+.tabel .tabel-actie {
+    display: block;
+    padding-top: var(--space-s);
+}
+
+.tabel-actie .knop {
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .tabel .tabel-actie {
+        display: table-cell;
+        padding-top: var(--space-xs);
+        padding-bottom: var(--space-xs);
+        text-align: right;
+        vertical-align: middle;
+    }
+
+    .tabel-actie .knop {
+        width: auto;
+    }
+
+    /* Rijen met een knop: tekst en knop op dezelfde hoogte */
+    .tabel-met-acties th,
+    .tabel-met-acties td {
+        vertical-align: middle;
+    }
+}
