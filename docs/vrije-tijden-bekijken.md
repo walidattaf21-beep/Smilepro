@@ -69,6 +69,8 @@ ORDER BY t.datum, t.begintijd, u.name;
 
 ## Testplan en testrapport
 
+**Snel testdata maken:** `php artisan db:seed --class=TijdslotSeeder` geeft alle tandartsen willekeurige beschikbaarheid voor de komende twee weken (werkdagen, een ochtend, middag of hele dag). Blokken die al bestaan worden overgeslagen, dus je kunt de seeder vaker draaien. `php artisan db:seed` draait hem ook mee.
+
 Testdata: log als tandarts in en stel bij "Beschikbaarheid" een paar tijden in voor de komende dagen. Registreer daarna een patiënt.
 
 | Nr | Scenario | Stappen | Testdata (situatie) | Verwacht resultaat | Werkelijk resultaat | Geslaagd ja/nee | Opmerking |

@@ -17,6 +17,8 @@ class DatabaseSeeder extends Seeder
         $this->call([
             BehandelingSeeder::class,
             MedewerkerSeeder::class,
+            // Na de medewerkers: de tijdsloten horen bij de tandartsen
+            TijdslotSeeder::class,
         ]);
     }
 }
