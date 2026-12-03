@@ -3,14 +3,14 @@
 ## PBI
 
 **User story**
-Als ingelogde gebruiker wil ik na het inloggen in een eigen dashboard-omgeving komen, zodat ik op één vaste plek bij mijn onderdelen kan.
+Als ingelogde gebruiker wil ik een eigen dashboard-omgeving, zodat ik op één vaste plek bij mijn onderdelen kan.
 
 **Acceptatiecriteria**
 
 ```gherkin
-Scenario: Naar het dashboard na inloggen (happy)
-  Gegeven ik heb een account
-  Wanneer ik inlog of mij registreer
+Scenario: Naar het dashboard (happy)
+  Gegeven ik ben ingelogd
+  Wanneer ik in de header op "Mijn dashboard" klik
   Dan kom ik op mijn dashboard
   En zie ik een welkomstekst met mijn naam en een menu
 
@@ -33,7 +33,7 @@ Geen wijziging. De naam in de welkomstekst komt uit de tabel `users` via `Auth::
 
 | Nr | Scenario | Stappen | Testdata (situatie) | Verwacht resultaat | Werkelijk resultaat | Geslaagd ja/nee | Opmerking |
 |----|----------|---------|---------------------|--------------------|---------------------|-----------------|-----------|
-| 1 | Naar het dashboard na inloggen (happy) | Log in via "Inloggen" | Een bestaand account | Je komt op `/dashboard` met de melding "U bent ingelogd.", de kop "Welkom, <jouw naam>." en links het menu met "Overzicht" lichtblauw (daar ben je). | | | |
+| 1 | Naar het dashboard (happy) | Log in via "Inloggen" en klik in de header op "Mijn dashboard" | Een bestaand account | Na het inloggen kom je op de homepagina. Na de klik kom je op `/dashboard` met de kop "Welkom, <jouw naam>." en links het menu met "Overzicht" lichtblauw (daar ben je). | | | |
 | 2 | Naar het dashboard na registreren (happy) | Maak een nieuw account aan via "Registreren" | Een e-mailadres dat nog niet bestaat | Je komt op `/dashboard` met de melding "Uw account is aangemaakt. U bent nu ingelogd." | | | |
 | 3 | Link in de header | Klik als ingelogde gebruiker op de homepagina op "Mijn dashboard". Klik daarna in de balk bovenaan op "Home" (of op het logo). | Ingelogd | Je komt op je dashboard, en met "Home" weer op de homepagina. | | | |
 | 4 | Dashboard zonder inloggen (unhappy) | Log uit en typ `/dashboard` in de adresbalk. Log daarna in. | Niet ingelogd | Je komt eerst op de inlogpagina. Na het inloggen kom je op het dashboard. | | | |
@@ -52,7 +52,7 @@ Vul hier na het testen in:
 
 ### 1. Flow
 
-1. Na het inloggen stuurt `Sessies\Store::store()` de gebruiker met `redirect()->intended(route('dashboard'))` naar `/dashboard`.
+1. Na het inloggen stuurt `Sessies\Store::store()` de gebruiker met `redirect()->intended(route('home'))` naar de homepagina (of naar de pagina die hij wilde openen). In de header staat de link "Mijn dashboard" naar `/dashboard`.
 2. `routes/web.php` stuurt `/dashboard` naar `DashboardController@index`. De route zit in de `auth`-groep, dus een gast komt hier niet.
 3. `DashboardController::index()` geeft de view `dashboard.index` terug.
 4. `dashboard/index.blade.php` gebruikt `@extends('layouts.dashboard')`. Die layout is een eigen pagina (los van de website-layout `layouts.app`): een donkere balk met logo, "Home" en "Uitloggen", daaronder links het menu van de rol en rechts de inhoud. Zo ziet de omgeving na het inloggen eruit als een programma en niet als de website.
@@ -66,8 +66,8 @@ Vul hier na het testen in:
 
 ### 3. Vragen die de docent kan stellen
 
-**Hoe komt de gebruiker na het inloggen op het dashboard?**
-`redirect()->intended(route('dashboard'))` in `Sessies\Store` en `Registraties\Store`. Had de gebruiker eerst een andere beveiligde pagina gevraagd, dan gaat hij daarheen.
+**Hoe komt de gebruiker op het dashboard?**
+Via "Mijn dashboard" in de header. Na het inloggen gaat hij met `redirect()->intended(route('home'))` naar de homepagina, tenzij hij eerst een beveiligde pagina vroeg (zoals `/dashboard`): dan gaat hij daarheen. Na registreren gaat hij wel direct naar het dashboard (`Registraties\Store`).
 
 **Wat gebeurt er als een gast `/dashboard` opent?**
 De `auth`-middleware stuurt hem naar de route `login`.

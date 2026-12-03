@@ -61,7 +61,8 @@ class Store
         // Nieuwe sessie-ID na het inloggen, zodat een eerder onderschepte sessie-ID niets meer waard is.
         $request->session()->regenerate();
 
-        // intended(): terug naar de pagina die de bezoeker wilde openen (bijv. Afspraak maken), anders naar het dashboard.
-        return redirect()->intended(route('dashboard'))->with('succes', 'U bent ingelogd.');
+        // intended(): terug naar de pagina die de bezoeker wilde openen (bijv. Afspraak maken).
+        // Anders naar de homepagina; via "Mijn dashboard" in de header ga je zelf naar het dashboard.
+        return redirect()->intended(route('home'))->with('succes', 'U bent ingelogd.');
     }
 }
