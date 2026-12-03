@@ -1,0 +1,93 @@
+/* =============================================================
+   SmilePro - dashboard (alle pagina's na het inloggen)
+
+   Gebruikt de tokens (kleuren, ruimte, afronding) uit style.css.
+   Mobile-first: eerst de stijl voor kleine schermen, met een
+   media query per onderdeel voor grotere schermen.
+   ============================================================= */
+
+/* ---------- Omgeving: menu en inhoud ---------- */
+.dashboard {
+    display: grid;
+    gap: var(--space-xl);
+    padding-top: var(--space-xl);
+    padding-bottom: var(--space-3xl);
+}
+
+/* Op mobiel staat het menu als een rij tabs bovenaan; past het niet, dan scroll je opzij */
+.dashboard-menu ul {
+    display: flex;
+    gap: var(--space-xs);
+    margin: 0;
+    padding: 0 0 var(--space-xs);
+    list-style: none;
+    overflow-x: auto;
+}
+
+.dashboard-menu a {
+    display: block;
+    padding: var(--space-xs) var(--space-m);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color var(--duration-fast) ease;
+}
+
+.dashboard-menu a:hover {
+    border-color: var(--text-primary);
+}
+
+/* De pagina waar je nu bent (aria-current zet de layout alleen op de actieve link) */
+.dashboard-menu a[aria-current="page"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg-surface);
+}
+
+/* min-width: 0 voorkomt dat een brede tabel de hele kolom oprekt */
+.dashboard-inhoud {
+    min-width: 0;
+}
+
+.dashboard-intro {
+    max-width: 40rem;
+    margin-top: var(--space-s);
+    color: var(--text-muted);
+}
+
+/* Vanaf 960px: menu als kolom links naast de inhoud */
+@media (min-width: 960px) {
+    .dashboard {
+        grid-template-columns: 13rem 1fr;
+        align-items: start;
+        gap: var(--space-3xl);
+        padding-top: var(--space-2xl);
+    }
+
+    /* Blijft in beeld tijdens het scrollen, net onder de vaste header */
+    .dashboard-menu {
+        position: sticky;
+        top: 6rem;
+    }
+
+    .dashboard-menu ul {
+        flex-direction: column;
+        gap: var(--space-2xs);
+        padding: 0;
+        overflow: visible;
+    }
+
+    .dashboard-menu a {
+        background: none;
+        border-color: transparent;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dashboard-menu a {
+        transition: none;
+    }
+}

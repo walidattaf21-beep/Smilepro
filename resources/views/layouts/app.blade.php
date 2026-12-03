@@ -15,6 +15,8 @@
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link rel="stylesheet" href="https://fonts.bunny.net/css?family=atkinson-hyperlegible:400,700|gabarito:600,700&display=swap">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    {{-- Extra stylesheets van een onderliggende layout, bijvoorbeeld het dashboard --}}
+    @stack('styles')
 </head>
 <body>
     {{-- Voor toetsenbordgebruikers: met één Tab-toets direct langs het menu naar de inhoud --}}
@@ -38,6 +40,7 @@
             <div class="account">
                 @auth
                     <span class="account-naam">{{ Auth::user()->name }}</span>
+                    <a href="{{ route('dashboard') }}" class="account-link">Mijn dashboard</a>
                     {{-- Uitloggen via POST met @csrf, zodat een andere site je niet ongemerkt kan uitloggen --}}
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf

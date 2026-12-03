@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AfspraakController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\RegistratieController;
 use App\Http\Controllers\SessieController;
@@ -8,7 +9,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-// Alleen voor bezoekers die nog niet zijn ingelogd; wie al is ingelogd gaat terug naar home.
+// Alleen voor bezoekers die nog niet zijn ingelogd; wie al is ingelogd gaat naar het dashboard.
 Route::middleware('guest')->group(function () {
     Route::get('/inloggen', [SessieController::class, 'create'])->name('login');
     Route::post('/inloggen', [SessieController::class, 'store'])->name('login.store');
@@ -19,6 +20,7 @@ Route::middleware('guest')->group(function () {
 // Alleen voor ingelogde gebruikers; een gast wordt naar de route 'login' gestuurd.
 Route::middleware('auth')->group(function () {
     Route::post('/uitloggen', [SessieController::class, 'destroy'])->name('logout');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/afspraken', [AfspraakController::class, 'index'])->name('afspraken.index');
     Route::get('/afspraken/maken', [AfspraakController::class, 'create'])->name('afspraken.create');
 });
