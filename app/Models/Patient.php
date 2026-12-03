@@ -32,25 +32,28 @@ class Patient extends Model
     }
 
     /**
-     * Alle patiënten met hun gegevens uit users en het aantal afspraken.
-     * LEFT JOIN + COUNT: een patiënt zonder afspraken staat er ook in, met 0.
+     * De patiënten voor het overzicht (patiëntnummer, naam, geboortedatum, telefoon), op naam gesorteerd.
+     * INNER JOIN users: de naam staat in users, de rest in patienten.
      */
-    public static function getOverzicht(): array
+    public static function getOverzicht(?string $zoekterm = null): array
     {
+        // Zonder zoekterm: alle patiënten. Met zoekterm: naam bevat de term, of het patiëntnummer is precies de term.
+        // De term gaat als parameter mee (geen SQL-injectie); % en _ worden ge-escaped zodat ze gewone tekens zijn.
+        $naamBevat = $zoekterm === null ? null : '%' . addcslashes($zoekterm, '%_\\') . '%';
+
         return DB::select(
             'SELECT
                 p.id,
                 u.name AS naam,
-                u.email,
                 p.geboortedatum,
-                p.telefoonnummer,
-                p.woonplaats,
-                COUNT(a.id) AS aantal_afspraken
+                p.telefoonnummer
             FROM patienten p
             INNER JOIN users u ON u.id = p.user_id
-            LEFT JOIN afspraken a ON a.patient_id = p.id
-            GROUP BY p.id, u.name, u.email, p.geboortedatum, p.telefoonnummer, p.woonplaats
-            ORDER BY u.name'
+            WHERE ? IS NULL
+                OR u.name LIKE ?
+                OR p.id = ?
+            ORDER BY u.name',
+            [$zoekterm, $naamBevat, ctype_digit((string) $zoekterm) ? (int) $zoekterm : null]
         );
     }
 
