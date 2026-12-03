@@ -55,4 +55,30 @@ class Afspraak extends Model
             [$patientId, $nu->format('Y-m-d'), $nu->format('Y-m-d'), $nu->format('H:i:s')]
         );
     }
+
+    /**
+     * Eén afspraak met patiënt, moment en geplande behandeling, maar alleen als hij bij deze tandarts hoort.
+     * Geeft null terug als de afspraak niet bestaat of bij een andere tandarts hoort.
+     */
+    public static function getAfspraakVanTandarts(int $afspraakId, int $tandartsId): ?object
+    {
+        return DB::selectOne(
+            "SELECT
+                a.id,
+                a.behandeling_id,
+                t.datum,
+                TIME_FORMAT(t.begintijd, '%H:%i') AS begintijd,
+                TIME_FORMAT(t.eindtijd, '%H:%i') AS eindtijd,
+                pu.name AS patient,
+                b.naam AS geplande_behandeling
+            FROM afspraken a
+            INNER JOIN tijdsloten t ON t.id = a.tijdslot_id
+            INNER JOIN patienten p ON p.id = a.patient_id
+            INNER JOIN users pu ON pu.id = p.user_id
+            INNER JOIN behandelingen b ON b.id = a.behandeling_id
+            WHERE a.id = ?
+                AND t.tandarts_id = ?",
+            [$afspraakId, $tandartsId]
+        );
+    }
 }

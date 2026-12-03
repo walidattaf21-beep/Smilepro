@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\DB;
 
 // Laravel zou zelf de tabel "behandelings" zoeken, daarom geven we de naam op.
 #[Table('behandelingen')]
-#[Fillable(['naam', 'omschrijving', 'is_actief'])]
+#[Fillable(['naam', 'omschrijving', 'prijs', 'is_actief'])]
 class Behandeling extends Model
 {
     /**
