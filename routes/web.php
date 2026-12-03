@@ -59,8 +59,10 @@ Route::middleware(['auth', 'rol:tandarts,assistent'])->group(function () {
         ->name('patienten.show');
 });
 
-// Alleen voor assistenten: zij doen de administratie en maken de facturen.
+// Alleen voor assistenten: zij doen de administratie (behandelingen en facturen).
 Route::middleware(['auth', 'rol:assistent'])->group(function () {
+    Route::get('/behandelingen/overzicht', [UitgevoerdeBehandelingController::class, 'index'])
+        ->name('uitgevoerde-behandelingen.index');
     Route::get('/facturen/aanmaken', [FactuurController::class, 'create'])->name('facturen.create');
     Route::post('/facturen', [FactuurController::class, 'store'])->name('facturen.store');
 });
