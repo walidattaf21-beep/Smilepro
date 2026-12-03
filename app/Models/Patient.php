@@ -30,4 +30,27 @@ class Patient extends Model
             return $gebruiker;
         });
     }
+
+    /**
+     * Alle patiënten met hun gegevens uit users en het aantal afspraken.
+     * LEFT JOIN + COUNT: een patiënt zonder afspraken staat er ook in, met 0.
+     */
+    public static function getOverzicht(): array
+    {
+        return DB::select(
+            'SELECT
+                p.id,
+                u.name AS naam,
+                u.email,
+                p.geboortedatum,
+                p.telefoonnummer,
+                p.woonplaats,
+                COUNT(a.id) AS aantal_afspraken
+            FROM patienten p
+            INNER JOIN users u ON u.id = p.user_id
+            LEFT JOIN afspraken a ON a.patient_id = p.id
+            GROUP BY p.id, u.name, u.email, p.geboortedatum, p.telefoonnummer, p.woonplaats
+            ORDER BY u.name'
+        );
+    }
 }

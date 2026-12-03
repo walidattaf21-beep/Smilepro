@@ -444,6 +444,140 @@
     border-top: 1px solid var(--border-subtle);
 }
 
+/* ---------- Tabellen (patiënten, behandelingen, facturen) ----------
+   Mobiel: elke rij is een kaartje met per regel "kolomnaam: waarde".
+   Vanaf 768px: een gewone tabel. */
+.tabel-telling {
+    color: var(--text-muted);
+    font-weight: 700;
+}
+
+.tabel {
+    width: 100%;
+    margin-top: var(--space-s);
+    border-collapse: collapse;
+}
+
+.tabel thead {
+    /* Op mobiel verborgen, maar een schermlezer leest de kolomnamen nog wel */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.tabel tr {
+    display: block;
+    margin-bottom: var(--space-s);
+    padding: var(--space-s) var(--space-m);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+}
+
+.tabel th,
+.tabel td {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-m);
+    padding: var(--space-2xs) 0;
+    text-align: right;
+    overflow-wrap: anywhere; /* een lang e-mailadres breekt af in plaats van het kaartje op te rekken */
+}
+
+/* De kolomnaam voor elke waarde op mobiel */
+.tabel th[data-label]::before,
+.tabel td[data-label]::before {
+    content: attr(data-label);
+    flex: none; /* de kolomnaam breekt nooit af, alleen de waarde */
+    color: var(--text-muted);
+    font-weight: 400;
+    text-align: left;
+}
+
+.tabel tbody th {
+    font-weight: 700;
+}
+
+.tabel-getal {
+    font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 768px) {
+    /* Is de tabel breder dan de ruimte, dan scroll je opzij binnen het vlak (niet de hele pagina) */
+    .tabel-wrapper {
+        margin-top: var(--space-s);
+        overflow-x: auto;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-sm);
+    }
+
+    .tabel {
+        margin-top: 0;
+    }
+
+    .tabel thead {
+        position: static;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        clip-path: none;
+    }
+
+    .tabel tr {
+        display: table-row;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+    }
+
+    .tabel th,
+    .tabel td {
+        display: table-cell;
+        padding: var(--space-s) var(--space-m);
+        border-bottom: 1px solid var(--border-subtle);
+        text-align: left;
+        vertical-align: top;
+        overflow-wrap: normal;
+        white-space: nowrap;
+    }
+
+    /* Kolom met lange waarden (e-mailadres): mag wel afbreken, zodat de tabel past */
+    .tabel .tabel-breekbaar {
+        min-width: 12rem;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .tabel tbody tr:last-child th,
+    .tabel tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .tabel th[data-label]::before,
+    .tabel td[data-label]::before {
+        content: none;
+    }
+
+    .tabel thead th {
+        color: var(--text-muted);
+        font-size: 0.875rem;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .tabel .tabel-getal {
+        text-align: right;
+    }
+
+    .tabel tbody tr:hover {
+        background: var(--bg-canvas);
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .tijdslot-link,
     .dashboard-menu a,

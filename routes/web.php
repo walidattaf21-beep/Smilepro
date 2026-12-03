@@ -5,6 +5,7 @@ use App\Http\Controllers\AgendaController;
 use App\Http\Controllers\BeschikbaarheidController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PatientController;
 use App\Http\Controllers\RegistratieController;
 use App\Http\Controllers\SessieController;
 use App\Http\Controllers\UitgevoerdeBehandelingController;
@@ -47,4 +48,9 @@ Route::middleware(['auth', 'rol:tandarts'])->group(function () {
         ->name('uitgevoerde-behandelingen.create');
     Route::post('/behandeling-registreren', [UitgevoerdeBehandelingController::class, 'store'])
         ->name('uitgevoerde-behandelingen.store');
+});
+
+// Voor tandartsen én assistenten: zij mogen patiëntgegevens inzien (eis uit de casus).
+Route::middleware(['auth', 'rol:tandarts,assistent'])->group(function () {
+    Route::get('/patienten', [PatientController::class, 'index'])->name('patienten.index');
 });
