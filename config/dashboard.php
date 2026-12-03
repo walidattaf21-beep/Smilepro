@@ -56,6 +56,12 @@ return [
                 'titel' => 'Patiënten',
                 'tekst' => 'Bekijk alle geregistreerde patiënten en hun gegevens.',
             ],
+            [
+                'route' => 'facturen.create',
+                'actief' => ['facturen.create', 'facturen.store'],
+                'titel' => 'Factuur aanmaken',
+                'tekst' => 'Maak een factuur van de behandelingen die nog niet gefactureerd zijn.',
+            ],
         ],
     ],
 ];

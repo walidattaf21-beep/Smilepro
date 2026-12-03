@@ -4,6 +4,7 @@ use App\Http\Controllers\AfspraakController;
 use App\Http\Controllers\AgendaController;
 use App\Http\Controllers\BeschikbaarheidController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\FactuurController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\RegistratieController;
@@ -56,4 +57,10 @@ Route::middleware(['auth', 'rol:tandarts,assistent'])->group(function () {
     Route::get('/patienten/{patient}', [PatientController::class, 'show'])
         ->whereNumber('patient')
         ->name('patienten.show');
+});
+
+// Alleen voor assistenten: zij doen de administratie en maken de facturen.
+Route::middleware(['auth', 'rol:assistent'])->group(function () {
+    Route::get('/facturen/aanmaken', [FactuurController::class, 'create'])->name('facturen.create');
+    Route::post('/facturen', [FactuurController::class, 'store'])->name('facturen.store');
 });

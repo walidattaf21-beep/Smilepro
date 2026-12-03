@@ -8,6 +8,7 @@
 | tijden: de begin- en eindtijden waaruit een tandarts kan kiezen bij
 |         "Beschikbaarheid instellen" (de praktijk is open van 08:00 tot 18:00).
 | duur_tijdslot: hoe lang één tijdslot (en dus één afspraak) duurt, in minuten.
+| betaaltermijn_dagen: binnen hoeveel dagen na de factuurdatum een factuur betaald moet zijn.
 |
 */
 
@@ -19,4 +20,6 @@ return [
     ],
 
     'duur_tijdslot' => 30,
+
+    'betaaltermijn_dagen' => 14,
 ];
