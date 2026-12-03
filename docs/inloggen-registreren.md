@@ -12,7 +12,7 @@ Als patiënt wil ik een account aanmaken en kunnen inloggen, zodat ik online een
 - Na registreren of inloggen ziet de gebruiker zijn naam en een knop "Uitloggen" in de header.
 - Na 5 mislukte inlogpogingen moet de bezoeker even wachten.
 - Bij een fout ziet de bezoeker een Nederlandse melding bij het juiste veld. De ingevulde naam en het e-mailadres blijven staan.
-- De pagina's "Afspraak maken" en "Mijn afspraken" zijn in deze PBI nog voorlopige pagina's. De echte functies volgen in hun eigen PBI's.
+- "Afspraak maken" gaat naar de vrije tijden (PBI Vrije tijden bekijken), "Mijn afspraken" naar het dashboard (PBI Afspraak maken). Beide vragen eerst om in te loggen.
 
 **Gherkin**
 
@@ -54,7 +54,7 @@ Scenario: Afspraak maken zonder in te loggen (unhappy)
   Given ik ben niet ingelogd
   When ik op "Afspraak maken" klik
   Then kom ik op de inlogpagina
-  And na het inloggen kom ik op de pagina "Afspraak maken"
+  And na het inloggen kom ik op de pagina met de vrije tijden
 ```
 
 ---
@@ -85,9 +85,9 @@ Voor de tests: maak met "Registreren" eerst één testaccount aan. SQL voer je u
 | 7 | Fout wachtwoord of onbekend e-mailadres (unhappy) | Log in met een fout wachtwoord, en daarna met een e-mailadres zonder account | Bestaand e-mailadres met fout wachtwoord; onbekend e-mailadres | Beide keren dezelfde melding: "Het e-mailadres of het wachtwoord klopt niet." Het e-mailadres blijft ingevuld. | | | Zelfde melding is bewust, zie verdediging |
 | 8 | Inloggen met lege velden (unhappy) | Klik op "Inloggen" zonder iets in te vullen | Beide velden leeg | De meldingen "Vul uw e-mailadres in." en "Vul uw wachtwoord in." | | | |
 | 9 | Te veel inlogpogingen (unhappy) | Log 6 keer achter elkaar in met hetzelfde e-mailadres en een fout wachtwoord | Steeds hetzelfde e-mailadres, steeds fout | Bij de 6e poging: "Te veel inlogpogingen. Probeer het over … seconden opnieuw." Na een minuut kun je weer inloggen. | | | |
-| 10 | Afspraak maken als gast (unhappy) | Log uit, klik op de homepagina op "Afspraak maken" en log daarna in | Niet ingelogd | Na de klik kom je op de inlogpagina. Na het inloggen kom je op de pagina "Afspraak maken", niet op het dashboard. Herhaal dit met "Mijn afspraken". | | | |
+| 10 | Afspraak maken als gast (unhappy) | Log uit, klik op de homepagina op "Afspraak maken" en log daarna in | Niet ingelogd | Na de klik kom je op de inlogpagina. Na het inloggen als patiënt kom je op de pagina "Vrije tijden", niet op het dashboard. | | | |
 | 11 | Inlogpagina terwijl je bent ingelogd | Typ terwijl je bent ingelogd `/inloggen` en `/registreren` in de adresbalk | Ingelogd | Je wordt doorgestuurd naar je dashboard. | | | |
-| 12 | Uitloggen | Klik in de header op "Uitloggen" en open daarna `/afspraken` | Ingelogd | Je gaat naar home met de melding "U bent uitgelogd." In de header staan weer "Inloggen" en "Registreren". `/afspraken` stuurt je naar de inlogpagina. | | | |
+| 12 | Uitloggen | Klik in de header op "Uitloggen" en open daarna `/dashboard` | Ingelogd | Je gaat naar home met de melding "U bent uitgelogd." In de header staan weer "Inloggen" en "Registreren". `/dashboard` stuurt je naar de inlogpagina. | | | |
 | 13 | Databasefout (unhappy) | Stop MySQL in WAMP. Probeer dan in te loggen en te registreren. Open daarna `storage/logs/laravel.log`. | De databaseserver draait niet | Na een paar seconden zie je "Inloggen is op dit moment niet mogelijk. Probeer het later opnieuw." of "Uw account kon niet worden aangemaakt. Probeer het later opnieuw." Je ziet geen 500-pagina en geen SQL-tekst. In de log staan de technische fouten. | | | Start MySQL daarna weer |
 | 14 | Wachtwoord versleuteld | Open de tabel `users` in phpMyAdmin | Het account van test 1 | De kolom `password` begint met `$2y$` (bcrypt) en bevat niet het echte wachtwoord. | | | |
 | 15 | Responsive | Open home, inloggen en registreren in Chrome DevTools op 375px en op 1280px breed | Standaard pagina's | Mobiel: velden onder elkaar met het label erboven, knoppen over de volle breedte, menu en account onder het logo, geen horizontale scrollbalk. Desktop: logo, menu en account op één regel, het formulier in een smalle kolom in het midden, "Afspraak maken" en "Mijn afspraken" naast elkaar. | | | |
@@ -119,7 +119,7 @@ Vul hier na het testen in:
 4. Gelukt: nieuwe sessie-ID en een redirect naar de pagina die de bezoeker wilde openen. Mislukt: de poging wordt geteld en de bezoeker gaat terug naar het formulier met een melding.
 
 **Afspraak maken als gast**
-De route `/afspraken/maken` zit in een `auth`-groep. Laravel onthoudt de gevraagde pagina en stuurt de gast naar de route `login`. Na het inloggen haalt `redirect()->intended()` die pagina weer op.
+De route `/vrije-tijden` (achter de knop "Afspraak maken") zit in een groep met `auth`. Laravel onthoudt de gevraagde pagina en stuurt de gast naar de route `login`. Na het inloggen haalt `redirect()->intended()` die pagina weer op.
 
 ### 2. Keuzes onderbouwd
 
