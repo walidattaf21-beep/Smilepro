@@ -21,26 +21,15 @@
 <body class="app">
     <a href="#inhoud" class="skiplink">Direct naar de inhoud</a>
 
+    {{-- Balk bovenaan: logo en "Home" gaan naar de website, rechts de gebruiker en uitloggen --}}
     <header class="app-balk">
         <div class="app-balk-inhoud">
-            <a href="{{ route('dashboard') }}" class="app-logo">
+            <a href="{{ route('home') }}" class="app-logo">
                 <img src="{{ asset('favicon.svg') }}" alt="" width="28" height="28">
                 <span>SmilePro</span>
             </a>
 
-            <nav class="app-menu" aria-label="Menu">
-                <ul>
-                    <li>
-                        <a href="{{ route('dashboard') }}" @if (request()->routeIs('dashboard')) aria-current="page" @endif>Overzicht</a>
-                    </li>
-                    {{-- Alleen de onderdelen van de eigen rol (config/dashboard.php) --}}
-                    @foreach (config('dashboard.menu.' . Auth::user()->rol, []) as $onderdeel)
-                        <li>
-                            <a href="{{ route($onderdeel['route']) }}" @if (request()->routeIs($onderdeel['actief'])) aria-current="page" @endif>{{ $onderdeel['titel'] }}</a>
-                        </li>
-                    @endforeach
-                </ul>
-            </nav>
+            <a href="{{ route('home') }}" class="app-home"><span aria-hidden="true">&larr;</span> Home</a>
 
             <div class="app-account">
                 <p class="app-gebruiker">
@@ -56,22 +45,34 @@
         </div>
     </header>
 
-    <main id="inhoud" class="container app-inhoud">
-        @if (session('succes'))
-            <p class="flash flash-succes" role="status">{{ session('succes') }}</p>
-        @endif
+    {{-- Desktop: menu links naast de inhoud. Mobiel: het menu als rij onder de balk. --}}
+    <div class="app-omgeving">
+        <nav class="app-menu" aria-label="Dashboardmenu">
+            <p class="app-menu-kop">{{ Auth::user()->getRolNaam() }}</p>
+            <ul>
+                <li>
+                    <a href="{{ route('dashboard') }}" @if (request()->routeIs('dashboard')) aria-current="page" @endif>Overzicht</a>
+                </li>
+                {{-- Alleen de onderdelen van de eigen rol (config/dashboard.php) --}}
+                @foreach (config('dashboard.menu.' . Auth::user()->rol, []) as $onderdeel)
+                    <li>
+                        <a href="{{ route($onderdeel['route']) }}" @if (request()->routeIs($onderdeel['actief'])) aria-current="page" @endif>{{ $onderdeel['titel'] }}</a>
+                    </li>
+                @endforeach
+            </ul>
+        </nav>
 
-        @if (session('fout'))
-            <p class="flash flash-fout" role="alert">{{ session('fout') }}</p>
-        @endif
+        <main id="inhoud" class="app-inhoud">
+            @if (session('succes'))
+                <p class="flash flash-succes" role="status">{{ session('succes') }}</p>
+            @endif
 
-        @yield('dashboard')
-    </main>
+            @if (session('fout'))
+                <p class="flash flash-fout" role="alert">{{ session('fout') }}</p>
+            @endif
 
-    <footer class="app-voet">
-        <div class="container">
-            <a href="{{ route('home') }}">Naar de website van SmilePro</a>
-        </div>
-    </footer>
+            @yield('dashboard')
+        </main>
+    </div>
 </body>
 </html>
