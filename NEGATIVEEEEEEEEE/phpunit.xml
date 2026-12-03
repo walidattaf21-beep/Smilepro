@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Instellingen voor de negatieve tests (unhappy flows).
+    Ze draaien op de MySQL-database smilepro_test, nooit op smilepro.
+    De stored procedures, UNIQUE- en CHECK-constraints werken alleen in MySQL.
+-->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="../vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="bootstrap.php"
+         colors="true"
+         testdox="true">
+    <testsuites>
+        <testsuite name="Unhappy flows">
+            <file>P01HomepaginaTest.php</file>
+            <file>P02DashboardOmgevingTest.php</file>
+            <file>P03InloggenTest.php</file>
+            <file>P04UitloggenTest.php</file>
+            <file>P05DashboardPerRolTest.php</file>
+            <file>P06RegistrerenTest.php</file>
+            <file>P07PatientgegevensTest.php</file>
+            <file>P08PatientenOverzichtTest.php</file>
+            <file>P09VrijeTijdenTest.php</file>
+            <file>P10AfspraakMakenTest.php</file>
+            <file>P11BeschikbaarheidTest.php</file>
+            <file>P12AgendaTest.php</file>
+            <file>P13BehandelingRegistrerenTest.php</file>
+            <file>P14BehandelingenOverzichtTest.php</file>
+            <file>P15FacturenOverzichtTest.php</file>
+            <file>P16FactuurAanmakenTest.php</file>
+            <file>P17OpenstaandeFacturenTest.php</file>
+        </testsuite>
+    </testsuites>
+    <php>
+        <env name="APP_ENV" value="testing" force="true"/>
+        <env name="APP_MAINTENANCE_DRIVER" value="file" force="true"/>
+        <env name="BCRYPT_ROUNDS" value="4" force="true"/>
+        <env name="CACHE_STORE" value="array" force="true"/>
+        <env name="DB_CONNECTION" value="mysql" force="true"/>
+        <env name="DB_DATABASE" value="smilepro_test" force="true"/>
+        <env name="DB_URL" value="" force="true"/>
+        <env name="MAIL_MAILER" value="array" force="true"/>
+        <env name="QUEUE_CONNECTION" value="sync" force="true"/>
+        <env name="SESSION_DRIVER" value="array" force="true"/>
+        <env name="LOG_CHANNEL" value="null" force="true"/>
+    </php>
+</phpunit>
