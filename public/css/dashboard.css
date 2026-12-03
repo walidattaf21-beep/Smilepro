@@ -704,6 +704,11 @@
     background: var(--danger-soft);
 }
 
+.status-betaald {
+    color: var(--success);
+    background: var(--success-soft);
+}
+
 .tekst-fout {
     color: var(--danger);
 }
