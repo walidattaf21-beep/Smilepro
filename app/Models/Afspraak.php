@@ -81,4 +81,26 @@ class Afspraak extends Model
             [$afspraakId, $tandartsId]
         );
     }
+
+    /**
+     * Alle afspraken van één patiënt (geweest en gepland), nieuwste eerst, met tandarts en behandeling.
+     */
+    public static function getAlleVanPatient(int $patientId): array
+    {
+        return DB::select(
+            "SELECT
+                a.id,
+                t.datum,
+                TIME_FORMAT(t.begintijd, '%H:%i') AS begintijd,
+                u.name AS tandarts,
+                b.naam AS behandeling
+            FROM afspraken a
+            INNER JOIN tijdsloten t ON t.id = a.tijdslot_id
+            INNER JOIN users u ON u.id = t.tandarts_id
+            INNER JOIN behandelingen b ON b.id = a.behandeling_id
+            WHERE a.patient_id = ?
+            ORDER BY t.datum DESC, t.begintijd DESC",
+            [$patientId]
+        );
+    }
 }

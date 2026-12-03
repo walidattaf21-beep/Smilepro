@@ -42,7 +42,7 @@
 
                             @if ($tijdslot->afspraak_id)
                                 <span class="agenda-afspraak">
-                                    <span class="agenda-patient">{{ $tijdslot->patient }}</span>
+                                    <a href="{{ route('patienten.show', $tijdslot->patient_id) }}" class="agenda-patient patient-link">{{ $tijdslot->patient }}</a>
                                     <span class="agenda-behandeling">{{ $tijdslot->behandeling }}</span>
                                     @if ($tijdslot->isBegonnen)
                                         <a href="{{ route('uitgevoerde-behandelingen.create', $tijdslot->afspraak_id) }}" class="agenda-actie">Behandeling registreren</a>

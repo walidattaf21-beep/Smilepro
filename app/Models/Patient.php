@@ -53,4 +53,27 @@ class Patient extends Model
             ORDER BY u.name'
         );
     }
+
+    /**
+     * De persoonsgegevens van één patiënt (uit patienten en users), of null als hij niet bestaat.
+     */
+    public static function getGegevens(int $patientId): ?object
+    {
+        return DB::selectOne(
+            'SELECT
+                p.id,
+                u.name AS naam,
+                u.email,
+                p.geboortedatum,
+                p.telefoonnummer,
+                p.adres,
+                p.postcode,
+                p.woonplaats,
+                p.created_at AS patient_sinds
+            FROM patienten p
+            INNER JOIN users u ON u.id = p.user_id
+            WHERE p.id = ?',
+            [$patientId]
+        );
+    }
 }

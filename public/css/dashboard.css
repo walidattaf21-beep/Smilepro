@@ -586,3 +586,48 @@
         transition: none;
     }
 }
+
+/* ---------- Patiëntgegevens: gegevens onder elkaar, vanaf 640px in twee kolommen ---------- */
+.terug-link {
+    color: inherit;
+}
+
+.gegevens-lijst {
+    display: grid;
+    gap: var(--space-m);
+    margin: 0;
+}
+
+.gegevens-lijst div {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2xs);
+    min-width: 0;
+}
+
+.gegevens-lijst dt {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.gegevens-lijst dd {
+    margin: 0;
+}
+
+@media (min-width: 640px) {
+    .gegevens-lijst {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Link naar de gegevens van een patiënt (overzicht en agenda) */
+.patient-link {
+    color: inherit;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 0.2em;
+}
+
+.patient-link:hover {
+    color: var(--accent);
+}

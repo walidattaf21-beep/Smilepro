@@ -53,4 +53,7 @@ Route::middleware(['auth', 'rol:tandarts'])->group(function () {
 // Voor tandartsen én assistenten: zij mogen patiëntgegevens inzien (eis uit de casus).
 Route::middleware(['auth', 'rol:tandarts,assistent'])->group(function () {
     Route::get('/patienten', [PatientController::class, 'index'])->name('patienten.index');
+    Route::get('/patienten/{patient}', [PatientController::class, 'show'])
+        ->whereNumber('patient')
+        ->name('patienten.show');
 });

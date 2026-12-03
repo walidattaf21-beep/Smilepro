@@ -26,4 +26,27 @@ class UitgevoerdeBehandeling extends Model
             [$afspraakId]
         );
     }
+
+    /**
+     * Het behandeldossier van één patiënt: alle uitgevoerde behandelingen met datum, tandarts en opmerking.
+     */
+    public static function getDossierVanPatient(int $patientId): array
+    {
+        return DB::select(
+            'SELECT
+                ub.id,
+                t.datum,
+                b.naam AS behandeling,
+                u.name AS tandarts,
+                ub.opmerking
+            FROM uitgevoerde_behandelingen ub
+            INNER JOIN afspraken a ON a.id = ub.afspraak_id
+            INNER JOIN tijdsloten t ON t.id = a.tijdslot_id
+            INNER JOIN users u ON u.id = t.tandarts_id
+            INNER JOIN behandelingen b ON b.id = ub.behandeling_id
+            WHERE a.patient_id = ?
+            ORDER BY t.datum DESC, ub.created_at DESC',
+            [$patientId]
+        );
+    }
 }

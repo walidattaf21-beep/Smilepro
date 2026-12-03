@@ -28,7 +28,7 @@
                 <tbody>
                     @foreach ($patienten as $patient)
                         <tr>
-                            <th scope="row" data-label="Naam">{{ $patient->naam }}</th>
+                            <th scope="row" data-label="Naam"><a href="{{ route('patienten.show', $patient->id) }}" class="patient-link">{{ $patient->naam }}</a></th>
                             <td data-label="Geboortedatum">{{ \Illuminate\Support\Carbon::parse($patient->geboortedatum)->format('d-m-Y') }}</td>
                             <td data-label="E-mailadres" class="tabel-breekbaar">{{ $patient->email }}</td>
                             <td data-label="Telefoon">{{ $patient->telefoonnummer }}</td>
