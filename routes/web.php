@@ -6,6 +6,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\RegistratieController;
 use App\Http\Controllers\SessieController;
+use App\Http\Controllers\VrijeTijdController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -24,6 +25,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/afspraken', [AfspraakController::class, 'index'])->name('afspraken.index');
     Route::get('/afspraken/maken', [AfspraakController::class, 'create'])->name('afspraken.create');
+});
+
+// Alleen voor patiënten (middleware ControleerRol); een andere rol krijgt foutcode 403.
+Route::middleware(['auth', 'rol:patient'])->group(function () {
+    Route::get('/vrije-tijden', [VrijeTijdController::class, 'index'])->name('vrije-tijden.index');
 });
 
 // Alleen voor tandartsen (middleware ControleerRol); een andere rol krijgt foutcode 403.
