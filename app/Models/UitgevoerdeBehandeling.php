@@ -73,4 +73,31 @@ class UitgevoerdeBehandeling extends Model
             ORDER BY u.name'
         );
     }
+
+    /**
+     * Alle uitgevoerde behandelingen, nieuwste eerst, met patiënt, tandarts en (als die er is) de factuur.
+     */
+    public static function getOverzicht(): array
+    {
+        return DB::select(
+            'SELECT
+                ub.id,
+                t.datum,
+                p.id AS patient_id,
+                pu.name AS patient,
+                tu.name AS tandarts,
+                b.naam AS behandeling,
+                ub.prijs,
+                f.factuurnummer
+            FROM uitgevoerde_behandelingen ub
+            INNER JOIN afspraken a ON a.id = ub.afspraak_id
+            INNER JOIN tijdsloten t ON t.id = a.tijdslot_id
+            INNER JOIN patienten p ON p.id = a.patient_id
+            INNER JOIN users pu ON pu.id = p.user_id
+            INNER JOIN users tu ON tu.id = t.tandarts_id
+            INNER JOIN behandelingen b ON b.id = ub.behandeling_id
+            LEFT JOIN facturen f ON f.id = ub.factuur_id
+            ORDER BY t.datum DESC, t.begintijd DESC, b.naam'
+        );
+    }
 }
