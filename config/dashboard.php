@@ -57,6 +57,12 @@ return [
                 'tekst' => 'Bekijk alle geregistreerde patiënten en hun gegevens.',
             ],
             [
+                'route' => 'uitgevoerde-behandelingen.index',
+                'actief' => 'uitgevoerde-behandelingen.index',
+                'titel' => 'Behandelingen',
+                'tekst' => 'Bekijk alle uitgevoerde behandelingen en of ze al gefactureerd zijn.',
+            ],
+            [
                 'route' => 'facturen.create',
                 'actief' => ['facturen.create', 'facturen.store'],
                 'titel' => 'Factuur aanmaken',
