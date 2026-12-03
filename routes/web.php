@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AfspraakController;
+use App\Http\Controllers\AgendaController;
 use App\Http\Controllers\BeschikbaarheidController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
@@ -37,6 +38,7 @@ Route::middleware(['auth', 'rol:patient'])->group(function () {
 
 // Alleen voor tandartsen (middleware ControleerRol); een andere rol krijgt foutcode 403.
 Route::middleware(['auth', 'rol:tandarts'])->group(function () {
+    Route::get('/agenda', [AgendaController::class, 'index'])->name('agenda.index');
     Route::get('/beschikbaarheid', [BeschikbaarheidController::class, 'create'])->name('beschikbaarheid.create');
     Route::post('/beschikbaarheid', [BeschikbaarheidController::class, 'store'])->name('beschikbaarheid.store');
 });
