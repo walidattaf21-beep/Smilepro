@@ -56,6 +56,6 @@ class Store
         Auth::login($gebruiker);
         $request->session()->regenerate();
 
-        return redirect()->intended(route('home'))->with('succes', 'Uw account is aangemaakt. U bent nu ingelogd.');
+        return redirect()->intended(route('dashboard'))->with('succes', 'Uw account is aangemaakt. U bent nu ingelogd.');
     }
 }
