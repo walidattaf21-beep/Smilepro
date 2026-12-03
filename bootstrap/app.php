@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\ControleerRol;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -12,7 +13,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Korte naam voor de rolcontrole, zodat je in routes/web.php ->middleware('rol:tandarts') kunt schrijven.
+        $middleware->alias([
+            'rol' => ControleerRol::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

@@ -9,10 +9,17 @@
 @section('content')
     <div class="container dashboard">
         <nav class="dashboard-menu" aria-label="Dashboardmenu">
+            <p class="dashboard-rol">{{ Auth::user()->getRolNaam() }}</p>
             <ul>
                 <li>
                     <a href="{{ route('dashboard') }}" @if (request()->routeIs('dashboard')) aria-current="page" @endif>Overzicht</a>
                 </li>
+                {{-- Alleen de onderdelen van de eigen rol (config/dashboard.php) --}}
+                @foreach (config('dashboard.menu.' . Auth::user()->rol, []) as $onderdeel)
+                    <li>
+                        <a href="{{ route($onderdeel['route']) }}" @if (request()->routeIs($onderdeel['actief'])) aria-current="page" @endif>{{ $onderdeel['titel'] }}</a>
+                    </li>
+                @endforeach
             </ul>
         </nav>
 

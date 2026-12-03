@@ -2,13 +2,16 @@
 
 namespace App\Http\Controllers;
 
+use App\Providers\Dashboards\Index;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    // Nog geen provider nodig: deze pagina haalt niets uit de database op.
-    public function index(): View
+    public function index(Request $request): View
     {
-        return view('dashboard.index');
+        $index = new Index();
+
+        return view('dashboard.index', $index->index($request->user()));
     }
 }

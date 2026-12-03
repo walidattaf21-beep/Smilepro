@@ -40,6 +40,16 @@
     border-color: var(--text-primary);
 }
 
+/* Rol van de ingelogde gebruiker boven het menu */
+.dashboard-rol {
+    margin-bottom: var(--space-xs);
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
 /* De pagina waar je nu bent (aria-current zet de layout alleen op de actieve link) */
 .dashboard-menu a[aria-current="page"] {
     background: var(--accent);
@@ -56,6 +66,69 @@
     max-width: 40rem;
     margin-top: var(--space-s);
     color: var(--text-muted);
+}
+
+/* Ruimte boven een blok (tabel, lijst, melding) onder de paginakop */
+.dashboard-blok {
+    margin-top: var(--space-xl);
+}
+
+/* ---------- Tegels op de dashboardpagina ----------
+   Zelfde stijl als de afspraaklinks op de homepagina: lijn erboven, titel met pijltje */
+.tegels {
+    display: grid;
+    gap: var(--space-l);
+    margin: var(--space-xl) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tegel {
+    display: grid;
+    gap: var(--space-xs);
+    height: 100%;
+    padding: var(--space-l);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-top: 3px solid var(--text-primary);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    transition: border-color var(--duration-fast) ease;
+}
+
+.tegel-titel {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.tegel-titel span {
+    display: inline-block;
+    transition: transform var(--duration-fast) ease;
+}
+
+.tegel-tekst {
+    color: var(--text-muted);
+}
+
+.tegel:hover {
+    border-top-color: var(--accent);
+}
+
+.tegel:hover .tegel-titel {
+    color: var(--accent);
+}
+
+.tegel:hover .tegel-titel span {
+    transform: translateX(0.25rem);
+}
+
+/* Vanaf 640px: tegels in twee kolommen */
+@media (min-width: 640px) {
+    .tegels {
+        grid-template-columns: 1fr 1fr;
+    }
 }
 
 /* Vanaf 960px: menu als kolom links naast de inhoud */
@@ -87,7 +160,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .dashboard-menu a {
+    .dashboard-menu a,
+    .tegel,
+    .tegel-titel span {
         transition: none;
     }
 }
