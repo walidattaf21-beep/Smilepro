@@ -14,7 +14,7 @@
                 </p>
 
                 <div class="knoppen">
-                    <a href="{{ route('afspraken.create') }}" class="knop knop-primair">Afspraak maken</a>
+                    <a href="{{ route('vrije-tijden.index') }}" class="knop knop-primair">Afspraak maken</a>
                     <a href="#behandelingen" class="knop knop-secundair">Bekijk behandelingen</a>
                 </div>
             </div>
@@ -45,15 +45,15 @@
 
             <ul class="afspraak-links">
                 <li>
-                    <a href="{{ route('afspraken.create') }}" class="afspraak-link">
+                    <a href="{{ route('vrije-tijden.index') }}" class="afspraak-link">
                         <span class="afspraak-link-titel">Afspraak maken <span aria-hidden="true">&rarr;</span></span>
-                        <span class="afspraak-link-tekst">Kies een behandeling en een moment dat u uitkomt.</span>
+                        <span class="afspraak-link-tekst">Kies een vrij moment bij een van onze tandartsen en een behandeling.</span>
                     </a>
                 </li>
                 <li>
-                    <a href="{{ route('afspraken.index') }}" class="afspraak-link">
+                    <a href="{{ route('dashboard') }}" class="afspraak-link">
                         <span class="afspraak-link-titel">Mijn afspraken <span aria-hidden="true">&rarr;</span></span>
-                        <span class="afspraak-link-tekst">Bekijk uw geplande afspraken of annuleer er een.</span>
+                        <span class="afspraak-link-tekst">Bekijk uw komende afspraken op uw dashboard.</span>
                     </a>
                 </li>
             </ul>
