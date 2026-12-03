@@ -325,8 +325,11 @@
 }
 
 @media (min-width: 640px) {
+    /* Naast elkaar, elk zo breed als de tekst; past het niet, dan door op de volgende regel */
     .gekozen-moment {
-        grid-template-columns: 2fr 1fr 1fr;
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-m) var(--space-2xl);
     }
 
     /* Moment links, behandeling rechts op één regel */
@@ -397,6 +400,48 @@
         grid-template-columns: 9rem 1fr;
         align-items: baseline;
     }
+}
+
+/* Link in een agendaregel, bijvoorbeeld "Behandeling registreren" */
+.agenda-actie {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* ---------- Behandeling registreren ---------- */
+.tekst-gedempt {
+    color: var(--text-muted);
+}
+
+.bedrag {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.registraties {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px dashed var(--border-rule);
+}
+
+.registraties li {
+    display: grid;
+    gap: var(--space-2xs);
+    padding: var(--space-s) 0;
+    border-bottom: 1px dashed var(--border-rule);
+}
+
+.registratie-kop {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-m);
+}
+
+/* Formulier onder een lijst: met een lijn erboven */
+.formulier-scheiding {
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--border-subtle);
 }
 
 @media (prefers-reduced-motion: reduce) {

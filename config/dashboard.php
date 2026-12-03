@@ -31,7 +31,7 @@ return [
         'tandarts' => [
             [
                 'route' => 'agenda.index',
-                'actief' => 'agenda.*',
+                'actief' => ['agenda.*', 'uitgevoerde-behandelingen.*'],
                 'titel' => 'Agenda',
                 'tekst' => 'Bekijk per week uw afspraken en vrije tijden.',
             ],

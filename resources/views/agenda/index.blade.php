@@ -44,6 +44,9 @@
                                 <span class="agenda-afspraak">
                                     <span class="agenda-patient">{{ $tijdslot->patient }}</span>
                                     <span class="agenda-behandeling">{{ $tijdslot->behandeling }}</span>
+                                    @if ($tijdslot->isBegonnen)
+                                        <a href="{{ route('uitgevoerde-behandelingen.create', $tijdslot->afspraak_id) }}" class="agenda-actie">Behandeling registreren</a>
+                                    @endif
                                 </span>
                             @else
                                 <span class="agenda-afspraak agenda-leeg">Vrij</span>
