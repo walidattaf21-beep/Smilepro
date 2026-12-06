@@ -4,20 +4,31 @@ namespace App\Providers\UitgevoerdeBehandelingen;
 
 use App\Models\UitgevoerdeBehandeling;
 use Illuminate\Database\QueryException;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class Index
 {
-    /**
-     * Haalt alle uitgevoerde behandelingen op voor het overzicht, met het aantal en het totaalbedrag.
-     * Nog niets geregistreerd of een databasefout: dan een melding in plaats van een lege tabel.
-     */
     public function index(): array
     {
         try {
+            // Alleen voor een lokale demonstratie van het Unhappy Scenario.
+            if (
+                app()->environment('local') &&
+                auth()->check() &&
+                auth()->user()->heeftRol('tandarts', 'assistent') &&
+                request()->boolean('demo_fout')
+            ) {
+                // Deze tabel bestaat niet: simuleer een databasefout.
+                DB::select('SELECT * FROM smilepro_demo_tabel_bestaat_niet');
+            }
+
             $behandelingen = UitgevoerdeBehandeling::getOverzicht();
+
         } catch (QueryException $exception) {
-            Log::error('Behandelingenoverzicht ophalen mislukt.', ['fout' => $exception->getMessage()]);
+            Log::error('Behandelingenoverzicht ophalen mislukt.', [
+                'fout' => $exception->getMessage()
+            ]);
 
             return [
                 'behandelingen' => [],
@@ -34,8 +45,12 @@ class Index
             ];
         }
 
-        // Hoeveel behandelingen nog op een factuur moeten (factuurnummer is dan NULL door de LEFT JOIN)
-        $nietGefactureerd = count(array_filter($behandelingen, fn ($behandeling) => $behandeling->factuurnummer === null));
+        $nietGefactureerd = count(
+            array_filter(
+                $behandelingen,
+                fn ($behandeling) => $behandeling->factuurnummer === null
+            )
+        );
 
         return [
             'behandelingen' => $behandelingen,
