@@ -1,3 +1,4 @@
+
 <?php
 
 /*
@@ -5,20 +6,22 @@
 | Dashboardmenu per rol
 |--------------------------------------------------------------------------
 |
-| Elke rol ziet in het dashboardmenu en op de dashboardpagina alleen de
-| onderdelen die bij die rol horen. Een nieuw onderdeel voeg je hier toe:
-|   route  = naam van de route in routes/web.php
-|   actief = route(s) waarbij de menulink blauw wordt (* = alles wat zo begint)
-|   titel  = tekst in het menu en op de tegel
-|   tekst  = korte uitleg op de tegel
+| Elke rol ziet in het dashboardmenu alleen de onderdelen
+| die bij die rol horen.
 |
-| Let op: het menu laat alleen zien wat bij een rol hoort. De echte
-| beveiliging is de middleware 'rol:...' op de route zelf.
+| route  = naam van de route in routes/web.php
+| actief = route(s) waarbij de menulink blauw wordt
+| titel  = tekst in het menu en op de tegel
+| tekst  = korte uitleg op de tegel
+|
+| De echte beveiliging gebeurt via de middleware 'rol:...'.
 |
 */
 
 return [
     'menu' => [
+
+        // PATIËNT
         'patient' => [
             [
                 'route' => 'vrije-tijden.index',
@@ -34,10 +37,11 @@ return [
             ],
         ],
 
+        // TANDARTS
         'tandarts' => [
             [
                 'route' => 'agenda.index',
-                'actief' => ['agenda.*', 'uitgevoerde-behandelingen.*'],
+                'actief' => 'agenda.*',
                 'titel' => 'Agenda',
                 'tekst' => 'Bekijk per week uw afspraken en vrije tijden.',
             ],
@@ -53,8 +57,15 @@ return [
                 'titel' => 'Patiënten',
                 'tekst' => 'Bekijk alle geregistreerde patiënten en hun gegevens.',
             ],
+            [
+                'route' => 'uitgevoerde-behandelingen.index',
+                'actief' => 'uitgevoerde-behandelingen.*',
+                'titel' => 'Behandelingen',
+                'tekst' => 'Bekijk alle uitgevoerde behandelingen.',
+            ],
         ],
 
+        // ASSISTENT
         'assistent' => [
             [
                 'route' => 'patienten.index',

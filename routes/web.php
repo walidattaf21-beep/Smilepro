@@ -14,59 +14,96 @@ use App\Http\Controllers\UitgevoerdeBehandelingController;
 use App\Http\Controllers\VrijeTijdController;
 use Illuminate\Support\Facades\Route;
 
+// Home
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-// Alleen voor bezoekers die nog niet zijn ingelogd; wie al is ingelogd gaat naar het dashboard.
+// Alleen bezoekers
 Route::middleware('guest')->group(function () {
-    Route::get('/inloggen', [SessieController::class, 'create'])->name('login');
-    Route::post('/inloggen', [SessieController::class, 'store'])->name('login.store');
-    Route::get('/registreren', [RegistratieController::class, 'create'])->name('registreren');
-    Route::post('/registreren', [RegistratieController::class, 'store'])->name('registreren.store');
+    Route::get('/inloggen', [SessieController::class, 'create'])
+        ->name('login');
+
+    Route::post('/inloggen', [SessieController::class, 'store'])
+        ->name('login.store');
+
+    Route::get('/registreren', [RegistratieController::class, 'create'])
+        ->name('registreren');
+
+    Route::post('/registreren', [RegistratieController::class, 'store'])
+        ->name('registreren.store');
 });
 
-// Alleen voor ingelogde gebruikers; een gast wordt naar de route 'login' gestuurd.
+// Alle ingelogde gebruikers
 Route::middleware('auth')->group(function () {
-    Route::post('/uitloggen', [SessieController::class, 'destroy'])->name('logout');
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::post('/uitloggen', [SessieController::class, 'destroy'])
+        ->name('logout');
+
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+        ->name('dashboard');
 });
 
-// Alleen voor patiënten (middleware ControleerRol); een andere rol krijgt foutcode 403.
+// Alleen patiënten
 Route::middleware(['auth', 'rol:patient'])->group(function () {
-    Route::get('/vrije-tijden', [VrijeTijdController::class, 'index'])->name('vrije-tijden.index');
-    // whereNumber: alleen een getal als tijdslot; anders toont Laravel de 404-pagina
+    Route::get('/vrije-tijden', [VrijeTijdController::class, 'index'])
+        ->name('vrije-tijden.index');
+
     Route::get('/afspraken/maken/{tijdslot}', [AfspraakController::class, 'create'])
         ->whereNumber('tijdslot')
         ->name('afspraken.create');
-    Route::post('/afspraken', [AfspraakController::class, 'store'])->name('afspraken.store');
-    Route::get('/mijn-facturen', [FactuurController::class, 'index'])->name('facturen.index');
+
+    Route::post('/afspraken', [AfspraakController::class, 'store'])
+        ->name('afspraken.store');
+
+    Route::get('/mijn-facturen', [FactuurController::class, 'index'])
+        ->name('facturen.index');
 });
 
-// Alleen voor tandartsen (middleware ControleerRol); een andere rol krijgt foutcode 403.
+// Alleen tandartsen
 Route::middleware(['auth', 'rol:tandarts'])->group(function () {
-    Route::get('/agenda', [AgendaController::class, 'index'])->name('agenda.index');
-    Route::get('/beschikbaarheid', [BeschikbaarheidController::class, 'create'])->name('beschikbaarheid.create');
-    Route::post('/beschikbaarheid', [BeschikbaarheidController::class, 'store'])->name('beschikbaarheid.store');
+    Route::get('/agenda', [AgendaController::class, 'index'])
+        ->name('agenda.index');
+
+    Route::get('/beschikbaarheid', [BeschikbaarheidController::class, 'create'])
+        ->name('beschikbaarheid.create');
+
+    Route::post('/beschikbaarheid', [BeschikbaarheidController::class, 'store'])
+        ->name('beschikbaarheid.store');
+
+    // Behandeling registreren (CREATE)
     Route::get('/behandeling-registreren/{afspraak}', [UitgevoerdeBehandelingController::class, 'create'])
         ->whereNumber('afspraak')
         ->name('uitgevoerde-behandelingen.create');
+
     Route::post('/behandeling-registreren', [UitgevoerdeBehandelingController::class, 'store'])
         ->name('uitgevoerde-behandelingen.store');
 });
 
-// Voor tandartsen én assistenten: zij mogen patiëntgegevens inzien (eis uit de casus).
+// Tandartsen en assistenten
 Route::middleware(['auth', 'rol:tandarts,assistent'])->group(function () {
-    Route::get('/patienten', [PatientController::class, 'index'])->name('patienten.index');
+
+    // Patiënten bekijken
+    Route::get('/patienten', [PatientController::class, 'index'])
+        ->name('patienten.index');
+
     Route::get('/patienten/{patient}', [PatientController::class, 'show'])
         ->whereNumber('patient')
         ->name('patienten.show');
-});
 
-// Alleen voor assistenten: zij doen de administratie (behandelingen en facturen).
-Route::middleware(['auth', 'rol:assistent'])->group(function () {
+    // Behandelingenoverzicht bekijken (READ)
     Route::get('/behandelingen/overzicht', [UitgevoerdeBehandelingController::class, 'index'])
         ->name('uitgevoerde-behandelingen.index');
-    Route::get('/facturen/aanmaken', [FactuurController::class, 'create'])->name('facturen.create');
-    Route::post('/facturen', [FactuurController::class, 'store'])->name('facturen.store');
+
+});
+
+// Alleen assistenten
+Route::middleware(['auth', 'rol:assistent'])->group(function () {
+
+    // Facturen
+    Route::get('/facturen/aanmaken', [FactuurController::class, 'create'])
+        ->name('facturen.create');
+
+    Route::post('/facturen', [FactuurController::class, 'store'])
+        ->name('facturen.store');
+
     Route::get('/facturen/openstaand', [OpenstaandeFactuurController::class, 'index'])
         ->name('openstaande-facturen.index');
 });
