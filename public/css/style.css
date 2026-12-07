@@ -1,0 +1,755 @@
+/* =============================================================
+   SmilePro - stylesheet
+
+   Mobile-first: eerst de stijl voor kleine schermen. Met de media
+   queries onderaan passen we de layout aan voor grotere schermen.
+
+   Opbouw:
+   1. Tokens (kleuren, lettertypes, ruimte, afronding, beweging)
+   2. Basis
+   3. Onderdelen (label, knoppen, foto, lijst, melding)
+   4. Header, hero, secties en footer
+   5. Media queries
+   ============================================================= */
+
+/* ---------- 1. Tokens ----------
+   De namen zeggen waarvoor een waarde dient (achtergrond, tekst, accent),
+   niet hoe hij eruitziet. Een kleur aanpassen doe je dus op één plek. */
+:root {
+    /* Kleuren */
+    --bg-canvas: #f5f7f8;      /* glazuurwit: achtergrond van de pagina */
+    --bg-surface: #ffffff;     /* vlakken die op de achtergrond liggen */
+    --bg-inverse: #172b3a;     /* donkere vlakken: footer, skiplink */
+    --text-primary: #172b3a;   /* inktblauw */
+    --text-muted: #4e6070;
+    --text-inverse: #d6e8f5;
+    --accent: #2648a8;         /* balpenblauw: knoppen, labels, links */
+    --accent-soft: #d6e8f5;    /* lichtblauw van een tandartsslabbetje */
+    --border-subtle: #d3dce2;
+    --border-rule: #b3c1cb;    /* stippellijnen tussen lijstregels en achter labels */
+    --border-strong: #7a8b98;  /* rand van invoervelden: minstens 3:1 contrast, zodat je ze goed ziet */
+    --danger: #b42318;         /* foutmeldingen */
+    --danger-soft: #fdecea;
+    --success: #1f7a4d;        /* succesmeldingen */
+    --success-soft: #e3f1e8;
+
+    /* Lettertypes */
+    --font-display: "Gabarito", system-ui, sans-serif;
+    --font-body: "Atkinson Hyperlegible", system-ui, sans-serif;
+
+    /* Ruimte: elke marge, padding en gap komt uit deze reeks */
+    --space-2xs: 0.25rem;
+    --space-xs: 0.5rem;
+    --space-s: 0.75rem;
+    --space-m: 1rem;
+    --space-l: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+    --space-3xl: 4rem;
+    --space-4xl: 6rem;
+
+    /* Afronding: klein voor knoppen en meldingen, middel voor foto's */
+    --radius-sm: 0.5rem;
+    --radius-md: 1rem;
+
+    /* Beweging */
+    --duration-fast: 150ms;
+}
+
+/* ---------- 2. Basis ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Footer altijd onderaan, ook op een korte pagina: main vult de ruimte op */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+/* Alle ruimte tussen tekstblokken regelen we zelf met de tokens */
+p {
+    margin: 0;
+}
+
+a {
+    color: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* Zichtbare focus voor wie met het toetsenbord door de pagina gaat */
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Bij klikken op een menulink niet onder de vaste header terechtkomen */
+section[id] {
+    scroll-margin-top: var(--space-4xl);
+}
+
+main {
+    flex: 1;
+}
+
+.container {
+    width: 100%;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 0 var(--space-m);
+}
+
+/* Skiplink: onzichtbaar tot hij focus krijgt met de Tab-toets */
+.skiplink {
+    position: absolute;
+    top: var(--space-m);
+    left: var(--space-m);
+    z-index: 20;
+    padding: var(--space-s) var(--space-m);
+    background: var(--bg-inverse);
+    color: var(--bg-surface);
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    text-decoration: none;
+    transform: translateY(-200%);
+}
+
+.skiplink:focus {
+    transform: translateY(0);
+}
+
+/* ---------- 3. Onderdelen ---------- */
+
+/* Label boven een kop, met een stippellijntje erachter */
+.label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    margin-bottom: var(--space-l);
+    color: var(--accent);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.label::after {
+    content: "";
+    width: 2.5rem;
+    border-top: 1px dashed currentColor;
+}
+
+/* Knoppen */
+.knoppen {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+}
+
+.knop {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs); /* ruimte tussen tekst en een pijltje */
+    min-height: 3rem; /* groot genoeg om op een telefoon aan te tikken */
+    padding: var(--space-s) var(--space-l);
+    border: 2px solid var(--accent);
+    border-radius: var(--radius-sm);
+    font: inherit; /* een <button> neemt anders het lettertype van het systeem */
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background-color var(--duration-fast) ease,
+        border-color var(--duration-fast) ease;
+}
+
+.knop-primair {
+    background: var(--accent);
+    color: var(--bg-surface);
+}
+
+.knop-primair:hover {
+    background: var(--text-primary);
+    border-color: var(--text-primary);
+}
+
+.knop-secundair {
+    background: var(--bg-surface);
+    border-color: var(--border-subtle);
+}
+
+.knop-secundair:hover {
+    border-color: var(--text-primary);
+}
+
+/* Kleinere knop voor in de header */
+.knop-klein {
+    min-height: 2.5rem;
+    padding: var(--space-xs) var(--space-m);
+}
+
+/* Succes- of foutmelding na een actie (session flash) */
+.flash {
+    margin-top: var(--space-l);
+    padding: var(--space-m) var(--space-l);
+    border-left: 4px solid;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+}
+
+.flash-succes {
+    background: var(--success-soft);
+    border-color: var(--success);
+}
+
+.flash-fout {
+    background: var(--danger-soft);
+    border-color: var(--danger);
+}
+
+/* Foto's */
+.foto {
+    width: 100%;
+    height: auto; /* anders wint de height uit de HTML en werkt aspect-ratio niet */
+    aspect-ratio: 4 / 5;
+    object-fit: cover; /* foto vult het vlak zonder uit te rekken */
+    border-radius: var(--radius-md);
+}
+
+/* Lijst met stippellijnen ertussen: voor de behandelingen en het team */
+.stippellijst {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px dashed var(--border-rule);
+}
+
+.stippellijst li {
+    display: grid;
+    gap: var(--space-xs);
+    padding: var(--space-l) 0;
+    border-bottom: 1px dashed var(--border-rule);
+}
+
+.stippellijst h3 {
+    font-size: 1.375rem;
+}
+
+.stippellijst p {
+    max-width: 38rem;
+    color: var(--text-muted);
+}
+
+/* Melding als er geen behandelingen zijn of het ophalen mislukt */
+.melding {
+    align-self: start;
+    padding: var(--space-m) var(--space-l);
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-sm);
+}
+
+/* ---------- 4. Header ---------- */
+.site-header {
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.header-inhoud {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding-top: var(--space-m);
+    padding-bottom: var(--space-m);
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-s);
+    font-family: var(--font-display);
+    font-size: 1.625rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.logo-pro {
+    color: var(--accent);
+}
+
+.hoofdmenu ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-l);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hoofdmenu a {
+    display: inline-block;
+    padding: var(--space-xs) 0;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color var(--duration-fast) ease;
+}
+
+.hoofdmenu a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+}
+
+/* Inloggen / Registreren, of naam + Uitloggen */
+.account {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s) var(--space-m);
+}
+
+.account-naam {
+    color: var(--text-muted);
+    font-weight: 700;
+}
+
+.account-link {
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.account-link:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    padding: var(--space-2xl) 0 var(--space-3xl);
+}
+
+.hero-inhoud {
+    display: grid;
+    gap: var(--space-2xl);
+}
+
+.hero h1 {
+    max-width: 14ch;
+    font-size: clamp(2.375rem, 8vw, 4.25rem);
+    letter-spacing: -0.025em;
+}
+
+.hero-tekst {
+    max-width: 34rem;
+    margin: var(--space-l) 0 var(--space-xl);
+    color: var(--text-muted);
+    font-size: 1.1875rem;
+}
+
+/* Op een tablet staand niet de hele breedte, anders wordt de foto te hoog */
+.hero-foto {
+    max-width: 30rem;
+    margin: 0 auto;
+}
+
+/* ---------- Secties ---------- */
+.sectie {
+    padding: var(--space-3xl) 0;
+}
+
+.sectie-wit {
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.sectie h2 {
+    max-width: 20ch;
+    font-size: clamp(1.875rem, 5vw, 2.75rem);
+    letter-spacing: -0.02em;
+}
+
+/* Afspraken: twee grote links die naar de afspraakpagina's gaan */
+.afspraken-kop {
+    max-width: 40rem;
+}
+
+.afspraken-tekst {
+    margin-top: var(--space-m);
+    color: var(--text-muted);
+}
+
+.afspraken-tekst a {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.afspraak-links {
+    display: grid;
+    gap: var(--space-xl);
+    margin: var(--space-2xl) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.afspraak-link {
+    display: grid;
+    gap: var(--space-xs);
+    padding-top: var(--space-l);
+    border-top: 2px solid var(--text-primary);
+    text-decoration: none;
+}
+
+.afspraak-link-titel {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.1;
+    transition: color var(--duration-fast) ease;
+}
+
+/* Het pijltje */
+.afspraak-link-titel span {
+    display: inline-block;
+    transition: transform var(--duration-fast) ease;
+}
+
+.afspraak-link-tekst {
+    color: var(--text-muted);
+}
+
+.afspraak-link:hover .afspraak-link-titel {
+    color: var(--accent);
+}
+
+.afspraak-link:hover .afspraak-link-titel span {
+    transform: translateX(0.25rem);
+}
+
+/* Behandelingen */
+.behandelingen-inhoud {
+    display: grid;
+    gap: var(--space-xl);
+}
+
+/* Op mobiel een lagere foto, zodat de lijst sneller in beeld komt */
+.foto-behandeling {
+    margin-top: var(--space-xl);
+    aspect-ratio: 4 / 3;
+}
+
+/* Team */
+.team-inhoud {
+    display: grid;
+    gap: var(--space-2xl);
+}
+
+.team-lijst {
+    margin-top: var(--space-xl);
+}
+
+.team-foto {
+    margin: 0;
+}
+
+.team-foto figcaption {
+    margin-top: var(--space-s);
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+/* ---------- Losse pagina's: kop en smalle kolom ---------- */
+.pagina-titel {
+    font-size: clamp(2rem, 6vw, 2.75rem);
+    letter-spacing: -0.02em;
+}
+
+.pagina-smal {
+    max-width: 40rem;
+}
+
+.pagina-smal .pagina-titel {
+    margin-bottom: var(--space-l);
+}
+
+.pagina-acties {
+    margin-top: var(--space-xl);
+}
+
+/* ---------- Formulieren (inloggen en registreren) ---------- */
+.formulier-paneel {
+    max-width: 30rem;
+    margin: 0 auto;
+    padding: var(--space-xl) var(--space-l);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+}
+
+/* Breder paneel voor een formulier met meer velden (registreren als patiënt) */
+.formulier-paneel-breed {
+    max-width: 40rem;
+}
+
+.formulier-intro {
+    margin-top: var(--space-s);
+    color: var(--text-muted);
+}
+
+/* Velden onder elkaar, label boven het veld */
+.formulier {
+    display: grid;
+    gap: var(--space-l);
+    margin-top: var(--space-xl);
+}
+
+.veld {
+    display: grid;
+    gap: var(--space-xs);
+}
+
+/* Groep velden die bij elkaar horen, met een kopje (legend) erboven */
+.veldgroep {
+    display: grid;
+    gap: var(--space-l);
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.veldgroep legend {
+    width: 100%;
+    margin-bottom: var(--space-l);
+    padding: 0 0 var(--space-xs); /* een legend heeft standaard een beetje padding links */
+    border-bottom: 1px dashed var(--border-rule);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+/* Twee velden naast elkaar (vanaf 640px, zie media queries) */
+.veld-rij {
+    display: grid;
+    gap: var(--space-l);
+    align-items: start; /* een foutmelding onder het ene veld rekt het andere veld niet uit */
+}
+
+.veld label {
+    font-weight: 700;
+}
+
+.veld input,
+.veld select,
+.veld textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: var(--space-s) var(--space-m);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font: inherit; /* minstens 16px, anders zoomt een iPhone in bij het typen */
+}
+
+.veld input:focus-visible,
+.veld select:focus-visible,
+.veld textarea:focus-visible {
+    border-color: var(--accent);
+    outline-offset: 1px;
+}
+
+/* Rode rand bij een veld met een fout (aria-invalid zet de view alleen als er een fout is) */
+.veld input[aria-invalid="true"],
+.veld select[aria-invalid="true"],
+.veld textarea[aria-invalid="true"] {
+    border: 2px solid var(--danger);
+}
+
+.veld textarea {
+    min-height: 6rem;
+    resize: vertical;
+}
+
+/* "(niet verplicht)" achter een label */
+.veld-optioneel {
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.veld-hulp {
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+}
+
+.veld-fout {
+    color: var(--danger);
+    font-size: 0.9375rem;
+    font-weight: 700;
+}
+
+.formulier-voet {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-l);
+    border-top: 1px dashed var(--border-rule);
+    color: var(--text-muted);
+}
+
+.formulier-voet a {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+    padding: var(--space-xl) 0;
+    background: var(--bg-inverse);
+    color: var(--text-inverse);
+    font-size: 0.9375rem;
+}
+
+/* =============================================================
+   5. Media queries: aanpassingen voor grotere schermen
+   ============================================================= */
+
+/* Vanaf 640px (grote telefoon / kleine tablet): knoppen naast elkaar */
+@media (min-width: 640px) {
+    .knoppen {
+        flex-direction: row;
+    }
+
+    /* Postcode smal, woonplaats breed */
+    .veld-rij {
+        grid-template-columns: 1fr 2fr;
+    }
+
+    /* Twee even brede velden, bijvoorbeeld "Van" en "Tot" */
+    .veld-rij-gelijk {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Vanaf 768px (tablet en desktop) */
+@media (min-width: 768px) {
+    /* Losse padding-left/right, zodat de padding-top/bottom van .header-inhoud blijft staan */
+    .container {
+        padding-left: var(--space-l);
+        padding-right: var(--space-l);
+    }
+
+    .formulier-paneel {
+        padding: var(--space-2xl);
+    }
+
+    /* Afspraak maken en Mijn afspraken naast elkaar */
+    .afspraak-links {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-3xl);
+    }
+
+    .hero {
+        padding: var(--space-3xl) 0 var(--space-4xl);
+    }
+
+    /* Elke sectie een andere verhouding, zodat de pagina niet eentonig wordt */
+
+    /* Hero: brede tekst links (7), foto rechts (5) */
+    .hero-inhoud {
+        grid-template-columns: 7fr 5fr;
+        align-items: center;
+        gap: var(--space-3xl);
+    }
+
+    .hero-foto {
+        max-width: none;
+    }
+
+    .sectie {
+        padding: var(--space-4xl) 0;
+    }
+
+    /* Behandelingen: smalle kolom met kop en foto (4), brede lijst (8) */
+    .behandelingen-inhoud {
+        grid-template-columns: 4fr 8fr;
+        align-items: start;
+        gap: var(--space-3xl);
+    }
+
+    .foto-behandeling {
+        aspect-ratio: 1 / 1;
+    }
+
+    /* Team: foto links (5), tekst rechts (7) */
+    .team-inhoud {
+        grid-template-columns: 5fr 7fr;
+        align-items: center;
+        gap: var(--space-3xl);
+    }
+
+    /* In de HTML staat de tekst eerst (op mobiel bovenaan); op desktop gaat de foto naar links */
+    .team-foto {
+        order: -1;
+    }
+}
+
+/* Vanaf 960px: logo, menu en account op één regel. Daaronder past dat niet zonder te proppen. */
+@media (min-width: 960px) {
+    /* Header blijft bovenaan staan tijdens het scrollen */
+    .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    .header-inhoud {
+        flex-direction: row;
+        align-items: center;
+        gap: var(--space-xl);
+    }
+
+    /* Schuift het menu en het account naar rechts */
+    .hoofdmenu {
+        margin-left: auto;
+    }
+}
+
+/* Wie minder beweging wil (instelling in het besturingssysteem), krijgt geen animaties */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .knop,
+    .hoofdmenu a,
+    .afspraak-link-titel,
+    .afspraak-link-titel span {
+        transition: none;
+    }
+}

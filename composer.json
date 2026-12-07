@@ -32,6 +32,10 @@
         }
     },
     "scripts": {
+        "negatief": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php vendor/bin/phpunit -c NEGATIVEEEEEEEEE/phpunit.xml"
+        ],
         "setup": [
             "composer install",
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
