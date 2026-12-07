@@ -79,12 +79,14 @@ return [
                 'titel' => 'Behandelingen',
                 'tekst' => 'Bekijk alle uitgevoerde behandelingen en of ze al gefactureerd zijn.',
             ],
-            [
-                'route' => 'facturen.create',
-                'actief' => ['facturen.create', 'facturen.store'],
-                'titel' => 'Factuur aanmaken',
-                'tekst' => 'Maak een factuur van de behandelingen die nog niet gefactureerd zijn.',
-            ],
+            
+[
+    'route' => 'facturen.create',
+    'actief' => ['facturen.create', 'facturen.store'],
+    'titel' => 'Facturatie',
+    'tekst' => 'Bekijk behandelingen die nog gefactureerd moeten worden en maak nieuwe facturen aan.',
+],
+
             [
                 'route' => 'openstaande-facturen.index',
                 'actief' => 'openstaande-facturen.*',
