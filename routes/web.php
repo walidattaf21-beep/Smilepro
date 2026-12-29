@@ -6,6 +6,7 @@ use App\Http\Controllers\BeschikbaarheidController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FactuurController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\MedischDossierController;
 use App\Http\Controllers\OpenstaandeFactuurController;
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\RegistratieController;
@@ -67,6 +68,11 @@ Route::middleware(['auth', 'rol:tandarts'])->group(function () {
 
     Route::post('/beschikbaarheid', [BeschikbaarheidController::class, 'store'])
         ->name('beschikbaarheid.store');
+
+    // Medisch dossier bekijken (READ)
+    Route::get('/medisch-dossier/{patient}', [MedischDossierController::class, 'show'])
+        ->whereNumber('patient')
+        ->name('medische-dossiers.show');
 
     // Behandeling registreren (CREATE)
     Route::get('/behandeling-registreren/{afspraak}', [UitgevoerdeBehandelingController::class, 'create'])

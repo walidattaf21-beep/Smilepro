@@ -3,6 +3,7 @@
 @section('title', 'Behandelingen')
 
 @section('dashboard')
+
     <h1 class="pagina-titel">Behandelingenoverzicht</h1>
 
     <p class="dashboard-intro">
@@ -10,13 +11,27 @@
         de nieuwste bovenaan.
     </p>
 
+    {{-- Foutmelding medisch dossier --}}
+    @if (session('fout'))
+        <div class="melding melding-fout" role="alert">
+            {{ session('fout') }}
+        </div>
+    @endif
+
     @if ($melding)
+
         <p class="melding dashboard-blok" role="status">
             {{ $melding }}
         </p>
+
     @else
+
         <p class="tabel-telling dashboard-blok">
-            {{ count($behandelingen) === 1 ? '1 behandeling' : count($behandelingen) . ' behandelingen' }},
+
+            {{ count($behandelingen) === 1
+                ? '1 behandeling'
+                : count($behandelingen) . ' behandelingen' }},
+
             waarvan {{ $nietGefactureerd }} nog niet gefactureerd
 
             @if ($nietGefactureerd > 0 && auth()->user()->heeftRol('assistent'))
@@ -24,10 +39,13 @@
                     Factuur aanmaken
                 </a>
             @endif
+
         </p>
 
         <div class="tabel-wrapper">
+
             <table class="tabel">
+
                 <thead>
                     <tr>
                         <th scope="col">Datum</th>
@@ -40,17 +58,33 @@
                 </thead>
 
                 <tbody>
+
                     @foreach ($behandelingen as $behandeling)
+
                         <tr>
+
                             <th scope="row" data-label="Datum">
                                 {{ \Illuminate\Support\Carbon::parse($behandeling->datum)->format('d-m-Y') }}
                             </th>
 
                             <td data-label="Patiënt">
-                                <a href="{{ route('patienten.show', $behandeling->patient_id) }}"
-                                   class="patient-link">
-                                    {{ $behandeling->patient }}
-                                </a>
+
+                                @if (auth()->user()->heeftRol('tandarts'))
+
+                                    <a href="{{ route('medische-dossiers.show', $behandeling->patient_id) }}"
+                                       class="patient-link">
+                                        {{ $behandeling->patient }}
+                                    </a>
+
+                                @else
+
+                                    <a href="{{ route('patienten.show', $behandeling->patient_id) }}"
+                                       class="patient-link">
+                                        {{ $behandeling->patient }}
+                                    </a>
+
+                                @endif
+
                             </td>
 
                             <td data-label="Behandeling">
@@ -66,18 +100,31 @@
                             </td>
 
                             <td data-label="Factuur">
+
                                 @if ($behandeling->factuurnummer)
+
                                     {{ $behandeling->factuurnummer }}
+
                                 @else
+
                                     <span class="status status-open">
                                         Nog open
                                     </span>
+
                                 @endif
+
                             </td>
+
                         </tr>
+
                     @endforeach
+
                 </tbody>
+
             </table>
+
         </div>
+
     @endif
+
 @endsection
