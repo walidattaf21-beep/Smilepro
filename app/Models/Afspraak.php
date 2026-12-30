@@ -8,16 +8,20 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
-// Laravel zou zelf de tabel "afspraaks" zoeken, daarom geven we de naam op.
+// Laravel zou zelf de tabel "afspraaks" zoeken.
 #[Table('afspraken')]
 #[Fillable(['patient_id', 'tijdslot_id', 'behandeling_id'])]
 class Afspraak extends Model
 {
     /**
-     * Heeft deze patiënt op deze dag en begintijd al een afspraak (bij welke tandarts dan ook)?
+     * Controleert of een patiënt al een afspraak heeft
+     * op dezelfde datum en begintijd.
      */
-    public static function heeftPatientAfspraakOp(int $patientId, string $datum, string $begintijd): bool
-    {
+    public static function heeftPatientAfspraakOp(
+        int $patientId,
+        string $datum,
+        string $begintijd
+    ): bool {
         $resultaat = DB::selectOne(
             'SELECT COUNT(*) AS aantal
             FROM afspraken a
@@ -32,11 +36,12 @@ class Afspraak extends Model
     }
 
     /**
-     * De afspraken van een patiënt die nog niet voorbij zijn, met tijd, tandarts en behandeling.
-     * Drie JOINs: het tijdslot (wanneer), de tandarts (bij wie) en de behandeling (wat).
+     * Haalt de komende afspraken van een patiënt op.
      */
-    public static function getKomendeAfsprakenVanPatient(int $patientId, Carbon $nu): array
-    {
+    public static function getKomendeAfsprakenVanPatient(
+        int $patientId,
+        Carbon $nu
+    ): array {
         return DB::select(
             "SELECT
                 a.id,
@@ -50,18 +55,29 @@ class Afspraak extends Model
             INNER JOIN users u ON u.id = t.tandarts_id
             INNER JOIN behandelingen b ON b.id = a.behandeling_id
             WHERE a.patient_id = ?
-                AND (t.datum > ? OR (t.datum = ? AND t.eindtijd > ?))
+                AND (
+                    t.datum > ?
+                    OR (t.datum = ? AND t.eindtijd > ?)
+                )
             ORDER BY t.datum, t.begintijd",
-            [$patientId, $nu->format('Y-m-d'), $nu->format('Y-m-d'), $nu->format('H:i:s')]
+            [
+                $patientId,
+                $nu->format('Y-m-d'),
+                $nu->format('Y-m-d'),
+                $nu->format('H:i:s')
+            ]
         );
     }
 
     /**
-     * Eén afspraak met patiënt, moment en geplande behandeling, maar alleen als hij bij deze tandarts hoort.
-     * Geeft null terug als de afspraak niet bestaat of bij een andere tandarts hoort.
+     * Haalt één afspraak op die bij de tandarts hoort.
+     * Geeft null terug als de afspraak niet bestaat
+     * of bij een andere tandarts hoort.
      */
-    public static function getAfspraakVanTandarts(int $afspraakId, int $tandartsId): ?object
-    {
+    public static function getAfspraakVanTandarts(
+        int $afspraakId,
+        int $tandartsId
+    ): ?object {
         return DB::selectOne(
             "SELECT
                 a.id,
@@ -83,7 +99,7 @@ class Afspraak extends Model
     }
 
     /**
-     * Alle afspraken van één patiënt (geweest en gepland), nieuwste eerst, met tandarts en behandeling.
+     * Haalt alle afspraken van één patiënt op.
      */
     public static function getAlleVanPatient(int $patientId): array
     {
@@ -101,6 +117,43 @@ class Afspraak extends Model
             WHERE a.patient_id = ?
             ORDER BY t.datum DESC, t.begintijd DESC",
             [$patientId]
+        );
+    }
+
+    /**
+     * Haalt afspraken op waarvoor de ingelogde tandarts
+     * een uitgevoerde behandeling kan registreren.
+     */
+    public static function getRegistreerbareAfsprakenVanTandarts(
+        int $tandartsId
+    ): array {
+        $nu = Carbon::now();
+
+        return DB::select(
+            'SELECT
+                a.id,
+                a.patient_id,
+                t.datum,
+                t.begintijd,
+                u.name AS patient,
+                b.naam AS geplande_behandeling
+            FROM afspraken a
+            INNER JOIN tijdsloten t ON t.id = a.tijdslot_id
+            INNER JOIN patienten p ON p.id = a.patient_id
+            INNER JOIN users u ON u.id = p.user_id
+            INNER JOIN behandelingen b ON b.id = a.behandeling_id
+            WHERE t.tandarts_id = ?
+                AND (
+                    t.datum < ?
+                    OR (t.datum = ? AND t.begintijd <= ?)
+                )
+            ORDER BY t.datum DESC, t.begintijd DESC',
+            [
+                $tandartsId,
+                $nu->format('Y-m-d'),
+                $nu->format('Y-m-d'),
+                $nu->format('H:i:s'),
+            ]
         );
     }
 }
