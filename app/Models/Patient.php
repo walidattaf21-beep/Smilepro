@@ -7,39 +7,52 @@ use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 
-// Laravel zou zelf de tabel "patients" zoeken, daarom geven we de naam op.
+// Laravel zou zelf de tabel "patients" zoeken.
 #[Table('patienten')]
-#[Fillable(['user_id', 'geboortedatum', 'telefoonnummer', 'adres', 'postcode', 'woonplaats'])]
+#[Fillable([
+    'user_id',
+    'geboortedatum',
+    'telefoonnummer',
+    'adres',
+    'postcode',
+    'woonplaats'
+])]
 class Patient extends Model
 {
     /**
-     * Maakt een account met de rol patiënt én de bijbehorende patiëntgegevens aan.
-     * In één transactie: mislukt het tweede deel, dan wordt het eerste teruggedraaid,
-     * zodat er nooit een account zonder patiëntgegevens in de database staat.
+     * Registreert een patiënt met een account,
+     * persoonsgegevens en een medisch dossier.
      */
-    public static function registreer(array $account, array $persoonsgegevens): User
-    {
+    public static function registreer(
+        array $account,
+        array $persoonsgegevens
+    ): User {
         return DB::transaction(function () use ($account, $persoonsgegevens) {
             $gebruiker = new User($account);
             $gebruiker->rol = 'patient';
             $gebruiker->save();
 
             $persoonsgegevens['user_id'] = $gebruiker->id;
-            Patient::create($persoonsgegevens);
+
+            $patient = Patient::create($persoonsgegevens);
+
+            // Maak automatisch een medisch dossier aan.
+            MedischDossier::create([
+                'patient_id' => $patient->id,
+            ]);
 
             return $gebruiker;
         });
     }
 
     /**
-     * De patiënten voor het overzicht (patiëntnummer, naam, geboortedatum, telefoon), op naam gesorteerd.
-     * INNER JOIN users: de naam staat in users, de rest in patienten.
+     * Haalt alle patiënten op voor het patiëntenoverzicht.
      */
     public static function getOverzicht(?string $zoekterm = null): array
     {
-        // Zonder zoekterm: alle patiënten. Met zoekterm: naam bevat de term, of het patiëntnummer is precies de term.
-        // De term gaat als parameter mee (geen SQL-injectie); % en _ worden ge-escaped zodat ze gewone tekens zijn.
-        $naamBevat = $zoekterm === null ? null : '%' . addcslashes($zoekterm, '%_\\') . '%';
+        $naamBevat = $zoekterm === null
+            ? null
+            : '%' . addcslashes($zoekterm, '%_\\') . '%';
 
         return DB::select(
             'SELECT
@@ -53,12 +66,17 @@ class Patient extends Model
                 OR u.name LIKE ?
                 OR p.id = ?
             ORDER BY u.name',
-            [$zoekterm, $naamBevat, ctype_digit((string) $zoekterm) ? (int) $zoekterm : null]
+            [
+                $zoekterm,
+                $naamBevat,
+                ctype_digit((string) $zoekterm) ? (int) $zoekterm : null
+            ]
         );
     }
 
     /**
-     * De persoonsgegevens van één patiënt (uit patienten en users), of null als hij niet bestaat.
+     * Haalt de persoonsgegevens van één patiënt op.
+     * Geeft null terug als de patiënt niet bestaat.
      */
     public static function getGegevens(int $patientId): ?object
     {
