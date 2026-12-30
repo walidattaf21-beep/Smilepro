@@ -17,7 +17,8 @@ use App\Http\Controllers\VrijeTijdController;
 use Illuminate\Support\Facades\Route;
 
 // Home
-Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/', [HomeController::class, 'index'])
+    ->name('home');
 
 // Alleen bezoekers
 Route::middleware('guest')->group(function () {
@@ -74,12 +75,12 @@ Route::middleware(['auth', 'rol:tandarts'])->group(function () {
     Route::post('/beschikbaarheid', [BeschikbaarheidController::class, 'store'])
         ->name('beschikbaarheid.store');
 
-    // Medisch dossier bekijken (READ)
+    // User story 1: Medisch dossier bekijken (READ)
     Route::get('/medisch-dossier/{patient}', [MedischDossierController::class, 'show'])
         ->whereNumber('patient')
         ->name('medische-dossiers.show');
 
-    // Behandeling registreren (CREATE)
+    // User story 2: Behandeling registreren (CREATE)
     Route::get('/behandeling-registreren/{afspraak}', [UitgevoerdeBehandelingController::class, 'create'])
         ->whereNumber('afspraak')
         ->name('uitgevoerde-behandelingen.create');
@@ -91,7 +92,7 @@ Route::middleware(['auth', 'rol:tandarts'])->group(function () {
 // Tandartsen en assistenten
 Route::middleware(['auth', 'rol:tandarts,assistent'])->group(function () {
 
-    // Patiënten bekijken
+    // Patiënten bekijken (READ)
     Route::get('/patienten', [PatientController::class, 'index'])
         ->name('patienten.index');
 
@@ -107,12 +108,21 @@ Route::middleware(['auth', 'rol:tandarts,assistent'])->group(function () {
 // Alleen assistenten
 Route::middleware(['auth', 'rol:assistent'])->group(function () {
 
-    // Behandeling toevoegen (CREATE)
+    // User story 3: Behandeling toevoegen (CREATE)
     Route::get('/behandelingen/toevoegen', [BehandelingController::class, 'create'])
         ->name('behandelingen.create');
 
     Route::post('/behandelingen', [BehandelingController::class, 'store'])
         ->name('behandelingen.store');
+
+    // User story 4: Patiëntgegevens wijzigen (UPDATE)
+    Route::get('/patienten/{patient}/wijzigen', [PatientController::class, 'edit'])
+        ->whereNumber('patient')
+        ->name('patienten.edit');
+
+    Route::put('/patienten/{patient}', [PatientController::class, 'update'])
+        ->whereNumber('patient')
+        ->name('patienten.update');
 
     // Facturen
     Route::get('/facturen/aanmaken', [FactuurController::class, 'create'])
