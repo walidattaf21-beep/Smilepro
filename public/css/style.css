@@ -753,3 +753,492 @@ main {
         transition: none;
     }
 }
+
+/* ========================================
+   BEHANDELING REGISTREREN
+======================================== */
+
+.registratie-pagina {
+    --registratie-primary: #2563eb;
+    --registratie-dark: #0f172a;
+    --registratie-muted: #64748b;
+    --registratie-border: #e2e8f0;
+
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    color: var(--registratie-dark);
+}
+
+/* Terug knop */
+
+.registratie-pagina .registratie-terug {
+    display: inline-flex;
+    align-items: center;
+    padding: 11px 18px;
+    margin-bottom: 24px;
+    background: #ffffff;
+    border: 1px solid #dbeafe;
+    border-radius: 9px;
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.registratie-pagina .registratie-terug:hover {
+    background: #eff6ff;
+    border-color: #2563eb;
+}
+
+/* Header */
+
+.registratie-pagina .registratie-header {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #1e3a8a, #2563eb);
+    padding: 32px;
+    margin-bottom: 26px;
+    border-radius: 14px;
+    color: #ffffff;
+}
+
+.registratie-pagina .registratie-header::after {
+    content: "";
+    position: absolute;
+    top: -90px;
+    right: -60px;
+    width: 280px;
+    height: 280px;
+    border: 40px solid rgba(255, 255, 255, 0.07);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.registratie-pagina .registratie-header .pagina-titel {
+    position: relative;
+    margin: 0 0 12px;
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.registratie-pagina .registratie-header p {
+    position: relative;
+    margin: 0;
+    color: #dbeafe;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Desktop grid */
+
+.registratie-pagina .registratie-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 24px;
+    align-items: start;
+    margin-bottom: 24px;
+}
+
+/* Kaarten */
+
+.registratie-pagina .registratie-kaart {
+    min-width: 0;
+    padding: 26px;
+    background: #ffffff;
+    border: 1px solid var(--registratie-border);
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.registratie-pagina .registratie-kaart h2 {
+    margin: 0 0 22px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--registratie-border);
+    color: var(--registratie-dark);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* Afspraakgegevens */
+
+.registratie-pagina .registratie-gegevens {
+    display: grid;
+    grid-template-columns: minmax(110px, 1fr) minmax(0, 1fr);
+    gap: 0 16px;
+    margin: 0;
+}
+
+.registratie-pagina .registratie-gegevens dt,
+.registratie-pagina .registratie-gegevens dd {
+    padding: 16px 0;
+    margin: 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 14px;
+}
+
+.registratie-pagina .registratie-gegevens dt {
+    color: var(--registratie-muted);
+    font-weight: 500;
+}
+
+.registratie-pagina .registratie-gegevens dd {
+    color: var(--registratie-dark);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Formulier */
+
+.registratie-pagina .registratie-formulier {
+    max-width: none;
+    width: 100%;
+}
+
+.registratie-pagina .registratie-formulier .veld {
+    margin-bottom: 22px;
+}
+
+.registratie-pagina .registratie-formulier label {
+    display: block;
+    margin-bottom: 10px;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.registratie-pagina .registratie-formulier select,
+.registratie-pagina .registratie-formulier textarea {
+    width: 100%;
+    box-sizing: border-box;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 13px 15px;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.registratie-pagina .registratie-formulier textarea {
+    min-height: 135px;
+    resize: vertical;
+}
+
+.registratie-pagina .registratie-formulier textarea::placeholder {
+    color: #64748b;
+}
+
+.registratie-pagina .registratie-formulier select:focus,
+.registratie-pagina .registratie-formulier textarea:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.registratie-pagina .registratie-formulier [aria-invalid="true"] {
+    border-color: #dc2626;
+}
+
+.registratie-pagina .veld-optioneel {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+/* Knoppen */
+
+.registratie-pagina .registratie-knoppen {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.registratie-pagina .registratie-knoppen .knop {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.registratie-pagina .registratie-knoppen .knop-primair {
+    background: #2563eb;
+    color: #ffffff;
+    border: 1px solid #2563eb;
+}
+
+.registratie-pagina .registratie-knoppen .knop-primair:hover {
+    background: #1d4ed8;
+}
+
+.registratie-pagina .registratie-knoppen .knop-secundair {
+    background: #ffffff;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+}
+
+.registratie-pagina .registratie-knoppen .knop-secundair:hover {
+    background: #f1f5f9;
+}
+
+/* Happy flow */
+
+.registratie-pagina .registratie-succes {
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-left: 4px solid #16a34a;
+    border-radius: 8px;
+    color: #166534;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Unhappy flow */
+
+.registratie-pagina .registratie-fout {
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 4px solid #dc2626;
+    border-radius: 8px;
+    color: #991b1b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.registratie-pagina .veld-fout {
+    color: #dc2626;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+/* Geregistreerde behandelingen */
+
+.registratie-pagina .registratie-geschiedenis {
+    margin-bottom: 24px;
+}
+
+.registratie-pagina .registratie-geschiedenis .tabel-wrapper {
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.registratie-pagina .registratie-geschiedenis .tabel {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+}
+
+.registratie-pagina .registratie-geschiedenis .tabel th {
+    padding: 15px 18px;
+    background: #f1f5f9;
+    color: #475569;
+    text-align: left;
+    font-size: 13px;
+}
+
+.registratie-pagina .registratie-geschiedenis .tabel td {
+    padding: 16px 18px;
+    color: #334155;
+    font-size: 14px;
+    border-bottom: 1px solid #e2e8f0;
+    overflow-wrap: anywhere;
+}
+
+.registratie-pagina .registratie-geschiedenis .tabel tr:hover {
+    background: #f8fafc;
+}
+
+/* Te registreren behandelingen overzicht */
+
+.registratie-overzicht {
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+.registratie-overzicht .blok-titel {
+    color: #1e3a8a;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.registratie-overzicht .tabel .knop-primair {
+    display: inline-flex;
+    justify-content: center;
+    background: #2563eb;
+    color: #ffffff;
+    border-radius: 7px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.registratie-overzicht .tabel .knop-primair:hover {
+    background: #1d4ed8;
+}
+
+.uitgevoerde-overzicht {
+    margin-top: 30px;
+}
+
+/* Toegankelijkheid */
+
+.registratie-pagina a:focus-visible,
+.registratie-pagina button:focus-visible,
+.registratie-overzicht a:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media screen and (max-width: 1024px) {
+
+    .registratie-pagina .registratie-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .registratie-pagina .registratie-kaart {
+        padding: 22px;
+    }
+
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media screen and (max-width: 600px) {
+
+    .registratie-pagina .registratie-header {
+        padding: 24px 20px;
+        margin-bottom: 18px;
+        border-radius: 10px;
+    }
+
+    .registratie-pagina .registratie-header .pagina-titel {
+        font-size: 25px;
+    }
+
+    .registratie-pagina .registratie-header p {
+        font-size: 14px;
+    }
+
+    .registratie-pagina .registratie-kaart,
+    .registratie-overzicht {
+        padding: 18px;
+        border-radius: 10px;
+    }
+
+    .registratie-pagina .registratie-kaart h2 {
+        font-size: 18px;
+    }
+
+    .registratie-pagina .registratie-gegevens dt,
+    .registratie-pagina .registratie-gegevens dd {
+        font-size: 13px;
+    }
+
+    .registratie-pagina .registratie-knoppen {
+        flex-direction: column-reverse;
+    }
+
+    .registratie-pagina .registratie-knoppen .knop,
+    .registratie-pagina .registratie-terug {
+        width: 100%;
+        box-sizing: border-box;
+        justify-content: center;
+    }
+
+    .registratie-pagina .registratie-formulier select,
+    .registratie-pagina .registratie-formulier textarea {
+        font-size: 16px;
+    }
+
+    /* Tabellen als kaarten op mobiel */
+
+    .registratie-overzicht .tabel,
+    .registratie-overzicht .tabel tbody,
+    .registratie-geschiedenis .tabel,
+    .registratie-geschiedenis .tabel tbody {
+        display: block;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .registratie-overzicht .tabel thead,
+    .registratie-geschiedenis .tabel thead {
+        display: none;
+    }
+
+    .registratie-overzicht .tabel tr,
+    .registratie-geschiedenis .tabel tr {
+        display: block;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 10px 14px;
+        margin-bottom: 12px;
+    }
+
+    .registratie-overzicht .tabel td,
+    .registratie-pagina .registratie-geschiedenis .tabel td {
+        display: grid;
+        width: auto;
+        grid-template-columns: 95px minmax(0, 1fr);
+        gap: 10px;
+        padding: 12px 0;
+        font-size: 13px;
+        text-align: right;
+    }
+
+    .registratie-overzicht .tabel td::before,
+    .registratie-geschiedenis .tabel td::before {
+        content: attr(data-label);
+        color: #64748b;
+        font-weight: 600;
+        text-align: left;
+    }
+
+    .registratie-overzicht .tabel td[data-label="Actie"] {
+        display: block;
+    }
+
+    .registratie-overzicht .tabel td[data-label="Actie"]::before {
+        display: none;
+    }
+
+    .registratie-overzicht .tabel .knop-primair {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .registratie-pagina .registratie-geschiedenis .tabel-wrapper {
+        border: none;
+        overflow: visible;
+    }
+
+}

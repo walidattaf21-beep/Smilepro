@@ -2,6 +2,7 @@
 
 namespace App\Providers\UitgevoerdeBehandelingen;
 
+use App\Models\Afspraak;
 use App\Models\UitgevoerdeBehandeling;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
@@ -11,21 +12,28 @@ class Index
 {
     public function index(): array
     {
+        $registreerbareAfspraken = [];
+        $registratieMelding = null;
+
         try {
-            // Alleen voor een lokale demonstratie van het Unhappy Scenario.
+
+            // Bestaand unhappy scenario.
             if (
                 app()->environment('local') &&
                 auth()->check() &&
                 auth()->user()->heeftRol('tandarts', 'assistent') &&
                 request()->boolean('demo_fout')
             ) {
-                // Deze tabel bestaat niet: simuleer een databasefout.
-                DB::select('SELECT * FROM smilepro_demo_tabel_bestaat_niet');
+                DB::select(
+                    'SELECT * FROM smilepro_demo_tabel_bestaat_niet'
+                );
             }
 
+            // Haal alle uitgevoerde behandelingen op.
             $behandelingen = UitgevoerdeBehandeling::getOverzicht();
 
         } catch (QueryException $exception) {
+
             Log::error('Behandelingenoverzicht ophalen mislukt.', [
                 'fout' => $exception->getMessage()
             ]);
@@ -33,29 +41,54 @@ class Index
             return [
                 'behandelingen' => [],
                 'nietGefactureerd' => 0,
+                'registreerbareAfspraken' => null,
+                'registratieMelding' => null,
                 'melding' => 'De behandelingen kunnen op dit moment niet worden geladen. Probeer het later opnieuw.',
             ];
         }
 
-        if (count($behandelingen) === 0) {
-            return [
-                'behandelingen' => [],
-                'nietGefactureerd' => 0,
-                'melding' => 'Er zijn nog geen behandelingen geregistreerd.',
-            ];
+        // Alleen tandartsen kunnen behandelingen registreren.
+        if (
+            auth()->check() &&
+            auth()->user()->heeftRol('tandarts')
+        ) {
+            try {
+
+                $registreerbareAfspraken =
+                    Afspraak::getRegistreerbareAfsprakenVanTandarts(
+                        auth()->user()->id
+                    );
+
+            } catch (QueryException $exception) {
+
+                Log::error('Registreerbare afspraken ophalen mislukt.');
+
+                $registratieMelding =
+                    'De afspraken kunnen momenteel niet worden geladen.';
+            }
         }
 
+        // Tel de behandelingen zonder factuur.
         $nietGefactureerd = count(
             array_filter(
                 $behandelingen,
-                fn ($behandeling) => $behandeling->factuurnummer === null
+                fn ($behandeling) =>
+                    $behandeling->factuurnummer === null
             )
         );
 
         return [
             'behandelingen' => $behandelingen,
+
             'nietGefactureerd' => $nietGefactureerd,
-            'melding' => null,
+
+            'registreerbareAfspraken' => $registreerbareAfspraken,
+
+            'registratieMelding' => $registratieMelding,
+
+            'melding' => count($behandelingen) === 0
+                ? 'Er zijn nog geen behandelingen geregistreerd.'
+                : null,
         ];
     }
 }

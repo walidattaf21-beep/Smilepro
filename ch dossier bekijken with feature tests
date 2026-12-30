@@ -1,0 +1,11 @@
+ app/Http/Controllers/MedischDossierController.php  |  17 [32m+[m
+ app/Models/MedischDossier.php                      |  23 [32m++[m
+ app/Models/Patient.php                             |  50 [32m++[m[31m-[m
+ app/Providers/MedischeDossiers/Show.php            |  52 [32m+++[m
+ ...12_29_151512_create_medische_dossiers_table.php |  42 [32m+++[m
+ public/css/dashboard.css                           | 365 [32m+++++++++++++++++++++[m
+ resources/views/medische-dossiers/show.blade.php   | 171 [32m++++++++++[m
+ .../uitgevoerde-behandelingen/index.blade.php      |  59 [32m+++[m[31m-[m
+ routes/web.php                                     |   8 [32m+[m[31m-[m
+ tests/Feature/MedischDossierBekijkenTest.php       | 263 [32m+++++++++++++++[m
+ 10 files changed, 1027 insertions(+), 23 deletions(-)
