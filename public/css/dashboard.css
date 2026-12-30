@@ -896,3 +896,499 @@
         width: 22rem;
     }
 }
+
+
+/* ========================================
+   BEHANDELING TOEVOEGEN
+======================================== */
+
+.behandeling-toevoegen-pagina {
+    --toevoegen-primary: #2563eb;
+    --toevoegen-dark: #0f172a;
+    --toevoegen-muted: #64748b;
+    --toevoegen-border: #e2e8f0;
+
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    color: var(--toevoegen-dark);
+}
+
+/* Terug knop */
+
+.behandeling-toevoegen-pagina .toevoegen-terug {
+    display: inline-flex;
+    align-items: center;
+    padding: 11px 18px;
+    margin-bottom: 24px;
+    background: #ffffff;
+    border: 1px solid #dbeafe;
+    border-radius: 9px;
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.behandeling-toevoegen-pagina .toevoegen-terug:hover {
+    background: #eff6ff;
+    border-color: #2563eb;
+}
+
+/* Header */
+
+.behandeling-toevoegen-pagina .toevoegen-header {
+    position: relative;
+    overflow: hidden;
+    padding: 32px;
+    margin-bottom: 26px;
+    background: linear-gradient(120deg, #1e3a8a, #2563eb);
+    border-radius: 14px;
+    color: #ffffff;
+}
+
+.behandeling-toevoegen-pagina .toevoegen-header::after {
+    content: "";
+    position: absolute;
+    top: -90px;
+    right: -60px;
+    width: 280px;
+    height: 280px;
+    border: 40px solid rgba(255, 255, 255, 0.07);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.behandeling-toevoegen-pagina .toevoegen-header .pagina-titel {
+    position: relative;
+    margin: 0 0 12px;
+    font-size: 32px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.behandeling-toevoegen-pagina .toevoegen-header p {
+    position: relative;
+    margin: 0;
+    color: #dbeafe;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Formulier kaart */
+
+.behandeling-toevoegen-pagina .toevoegen-kaart {
+    width: 100%;
+    max-width: 900px;
+    box-sizing: border-box;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.behandeling-toevoegen-pagina .toevoegen-kaart h2 {
+    margin: 0 0 25px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 21px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.behandeling-toevoegen-pagina .toevoegen-formulier {
+    width: 100%;
+    max-width: none;
+}
+
+/* Velden */
+
+.behandeling-toevoegen-pagina .veld {
+    margin-bottom: 24px;
+}
+
+.behandeling-toevoegen-pagina .veld label {
+    display: block;
+    margin-bottom: 10px;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.behandeling-toevoegen-pagina .veld input,
+.behandeling-toevoegen-pagina .veld textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.6;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.behandeling-toevoegen-pagina .veld textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.behandeling-toevoegen-pagina .veld input::placeholder,
+.behandeling-toevoegen-pagina .veld textarea::placeholder {
+    color: #64748b;
+}
+
+.behandeling-toevoegen-pagina .veld input:focus,
+.behandeling-toevoegen-pagina .veld textarea:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Status informatie */
+
+.behandeling-toevoegen-pagina .toevoegen-status {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    margin-bottom: 24px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+}
+
+.behandeling-toevoegen-pagina .toevoegen-status p {
+    margin: 0;
+    color: #166534;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Status badges */
+
+.behandeling-catalogus .catalogus-status,
+.behandeling-toevoegen-pagina .catalogus-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.behandeling-catalogus .catalogus-status.actief,
+.behandeling-toevoegen-pagina .catalogus-status.actief {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.behandeling-catalogus .catalogus-status.inactief {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+/* Knoppen */
+
+.behandeling-toevoegen-pagina .toevoegen-knoppen {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.behandeling-toevoegen-pagina .toevoegen-knoppen .knop {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.behandeling-toevoegen-pagina .knop-primair {
+    background: #2563eb;
+    color: #ffffff;
+    border: 1px solid #2563eb;
+}
+
+.behandeling-toevoegen-pagina .knop-primair:hover {
+    background: #1d4ed8;
+}
+
+.behandeling-toevoegen-pagina .knop-secundair {
+    background: #ffffff;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+}
+
+.behandeling-toevoegen-pagina .knop-secundair:hover {
+    background: #f1f5f9;
+}
+
+/* Unhappy flow */
+
+.behandeling-toevoegen-pagina .veld [aria-invalid="true"] {
+    border-color: #dc2626;
+    background: #fef2f2;
+}
+
+.behandeling-toevoegen-pagina .veld-fout {
+    margin-top: 8px;
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.behandeling-toevoegen-pagina .toevoegen-fout {
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 4px solid #dc2626;
+    border-radius: 8px;
+    color: #991b1b;
+    font-size: 14px;
+}
+
+/* ========================================
+   BEHANDELINGEN CATALOGUS
+======================================== */
+
+.behandeling-catalogus {
+    min-width: 0;
+    padding: 25px;
+    margin-bottom: 30px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.behandeling-catalogus .catalogus-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.behandeling-catalogus .catalogus-header h2 {
+    margin: 0 0 8px;
+    color: #1e3a8a;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.behandeling-catalogus .catalogus-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.behandeling-catalogus .catalogus-toevoegen {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 12px 18px;
+    background: #2563eb;
+    border: 1px solid #2563eb;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.behandeling-catalogus .catalogus-toevoegen:hover {
+    background: #1d4ed8;
+}
+
+/* Succesmelding */
+
+.behandeling-catalogus .catalogus-succes {
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-left: 4px solid #16a34a;
+    border-radius: 8px;
+    color: #166534;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Catalogus tabel */
+
+.behandeling-catalogus .tabel-wrapper {
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.behandeling-catalogus .tabel {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+}
+
+.behandeling-catalogus .tabel th {
+    padding: 15px 18px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 13px;
+    text-align: left;
+}
+
+.behandeling-catalogus .tabel td {
+    padding: 17px 18px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #334155;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.behandeling-catalogus .tabel td:first-child {
+    font-weight: 600;
+}
+
+.behandeling-catalogus .tabel tr:hover {
+    background: #f8fafc;
+}
+
+.behandeling-catalogus .tabel tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Toegankelijkheid */
+
+.behandeling-toevoegen-pagina a:focus-visible,
+.behandeling-toevoegen-pagina button:focus-visible,
+.behandeling-catalogus a:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media screen and (max-width: 600px) {
+
+    .behandeling-toevoegen-pagina .toevoegen-header {
+        padding: 24px 20px;
+        margin-bottom: 18px;
+        border-radius: 10px;
+    }
+
+    .behandeling-toevoegen-pagina .toevoegen-header .pagina-titel {
+        font-size: 25px;
+    }
+
+    .behandeling-toevoegen-pagina .toevoegen-header p {
+        font-size: 14px;
+    }
+
+    .behandeling-toevoegen-pagina .toevoegen-kaart,
+    .behandeling-catalogus {
+        padding: 18px;
+        border-radius: 10px;
+    }
+
+    .behandeling-toevoegen-pagina .toevoegen-kaart h2 {
+        font-size: 18px;
+    }
+
+    .behandeling-toevoegen-pagina .veld input,
+    .behandeling-toevoegen-pagina .veld textarea {
+        font-size: 16px;
+    }
+
+    .behandeling-toevoegen-pagina .toevoegen-knoppen {
+        flex-direction: column-reverse;
+    }
+
+    .behandeling-toevoegen-pagina .toevoegen-knoppen .knop,
+    .behandeling-toevoegen-pagina .toevoegen-terug,
+    .behandeling-catalogus .catalogus-toevoegen {
+        width: 100%;
+        box-sizing: border-box;
+        justify-content: center;
+    }
+
+    .behandeling-toevoegen-pagina .toevoegen-status {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .behandeling-catalogus .catalogus-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    /* Catalogus als kaarten op mobiel */
+
+    .behandeling-catalogus .tabel-wrapper {
+        overflow: visible;
+        border: none;
+    }
+
+    .behandeling-catalogus .tabel,
+    .behandeling-catalogus .tabel tbody {
+        display: block;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .behandeling-catalogus .tabel thead {
+        display: none;
+    }
+
+    .behandeling-catalogus .tabel tr {
+        display: block;
+        padding: 10px 14px;
+        margin-bottom: 12px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+    }
+
+    .behandeling-catalogus .tabel td {
+        display: grid;
+        width: auto;
+        grid-template-columns: 90px minmax(0, 1fr);
+        gap: 10px;
+        padding: 12px 0;
+        text-align: right;
+        font-size: 13px;
+    }
+
+    .behandeling-catalogus .tabel td::before {
+        content: attr(data-label);
+        color: #64748b;
+        font-weight: 600;
+        text-align: left;
+    }
+
+    .behandeling-catalogus .tabel td[colspan] {
+        display: block;
+        text-align: center;
+    }
+
+    .behandeling-catalogus .tabel td[colspan]::before {
+        display: none;
+    }
+
+}
