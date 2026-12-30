@@ -7,7 +7,7 @@
     <h1 class="pagina-titel">Behandelingenoverzicht</h1>
 
     <p class="dashboard-intro">
-        Bekijk en registreer uitgevoerde behandelingen.
+        Bekijk beschikbare en uitgevoerde behandelingen.
     </p>
 
     {{-- Foutmelding medisch dossier --}}
@@ -16,6 +16,15 @@
             {{ session('fout') }}
         </div>
     @endif
+
+
+    {{-- Beschikbare behandelingen: alleen assistenten --}}
+    @if (auth()->user()->heeftRol('assistent'))
+
+        @include('behandelingen.catalogus')
+
+    @endif
+
 
     {{-- Te registreren behandelingen: alleen tandartsen --}}
     @if (
@@ -48,6 +57,7 @@
             @else
 
                 <div class="tabel-wrapper">
+
                     <table class="tabel">
 
                         <thead>
@@ -100,6 +110,7 @@
                         </tbody>
 
                     </table>
+
                 </div>
 
             @endif

@@ -7,17 +7,37 @@ use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 
-// Laravel zou zelf de tabel "behandelings" zoeken, daarom geven we de naam op.
 #[Table('behandelingen')]
-#[Fillable(['naam', 'omschrijving', 'prijs', 'is_actief'])]
+#[Fillable([
+    'naam',
+    'omschrijving',
+    'prijs',
+    'is_actief'
+])]
 class Behandeling extends Model
 {
     /**
-     * Haalt alle behandelingen op die op de site getoond mogen worden.
-     * De query zelf staat in de stored procedure sp_get_actieve_behandelingen.
+     * Haalt alle actieve behandelingen op.
      */
     public static function getActieveBehandelingen(): array
     {
         return DB::select('CALL sp_get_actieve_behandelingen()');
+    }
+
+    /**
+     * Haalt alle beschikbare behandelingen op voor het overzicht.
+     */
+    public static function getCatalogus(): array
+    {
+        return DB::select(
+            'SELECT
+                id,
+                naam,
+                omschrijving,
+                prijs,
+                is_actief
+            FROM behandelingen
+            ORDER BY naam'
+        );
     }
 }

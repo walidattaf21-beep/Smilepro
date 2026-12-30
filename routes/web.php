@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AfspraakController;
 use App\Http\Controllers\AgendaController;
+use App\Http\Controllers\BehandelingController;
 use App\Http\Controllers\BeschikbaarheidController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FactuurController;
@@ -20,6 +21,7 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // Alleen bezoekers
 Route::middleware('guest')->group(function () {
+
     Route::get('/inloggen', [SessieController::class, 'create'])
         ->name('login');
 
@@ -35,6 +37,7 @@ Route::middleware('guest')->group(function () {
 
 // Alle ingelogde gebruikers
 Route::middleware('auth')->group(function () {
+
     Route::post('/uitloggen', [SessieController::class, 'destroy'])
         ->name('logout');
 
@@ -44,6 +47,7 @@ Route::middleware('auth')->group(function () {
 
 // Alleen patiënten
 Route::middleware(['auth', 'rol:patient'])->group(function () {
+
     Route::get('/vrije-tijden', [VrijeTijdController::class, 'index'])
         ->name('vrije-tijden.index');
 
@@ -60,6 +64,7 @@ Route::middleware(['auth', 'rol:patient'])->group(function () {
 
 // Alleen tandartsen
 Route::middleware(['auth', 'rol:tandarts'])->group(function () {
+
     Route::get('/agenda', [AgendaController::class, 'index'])
         ->name('agenda.index');
 
@@ -97,11 +102,17 @@ Route::middleware(['auth', 'rol:tandarts,assistent'])->group(function () {
     // Behandelingenoverzicht bekijken (READ)
     Route::get('/behandelingen/overzicht', [UitgevoerdeBehandelingController::class, 'index'])
         ->name('uitgevoerde-behandelingen.index');
-
 });
 
 // Alleen assistenten
 Route::middleware(['auth', 'rol:assistent'])->group(function () {
+
+    // Behandeling toevoegen (CREATE)
+    Route::get('/behandelingen/toevoegen', [BehandelingController::class, 'create'])
+        ->name('behandelingen.create');
+
+    Route::post('/behandelingen', [BehandelingController::class, 'store'])
+        ->name('behandelingen.store');
 
     // Facturen
     Route::get('/facturen/aanmaken', [FactuurController::class, 'create'])
