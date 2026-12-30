@@ -896,3 +896,419 @@
         width: 22rem;
     }
 }
+
+/* ========================================
+   PATIËNTGEGEVENS WIJZIGEN
+======================================== */
+
+.patient-wijzigen-pagina {
+    --patient-primary: #2563eb;
+    --patient-dark: #0f172a;
+    --patient-muted: #64748b;
+    --patient-border: #e2e8f0;
+
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    color: var(--patient-dark);
+}
+
+/* Terug knop */
+
+.patient-wijzigen-pagina .patient-wijzigen-terug {
+    display: inline-flex;
+    align-items: center;
+    padding: 11px 18px;
+    margin-bottom: 24px;
+    background: #ffffff;
+    border: 1px solid #dbeafe;
+    border-radius: 9px;
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.patient-wijzigen-pagina .patient-wijzigen-terug:hover {
+    background: #eff6ff;
+    border-color: #2563eb;
+}
+
+/* Header */
+
+.patient-wijzigen-pagina .patient-wijzigen-header {
+    position: relative;
+    overflow: hidden;
+    padding: 32px;
+    margin-bottom: 26px;
+    background: linear-gradient(120deg, #1e3a8a, #2563eb);
+    border-radius: 14px;
+    color: #ffffff;
+}
+
+.patient-wijzigen-pagina .patient-wijzigen-header::after {
+    content: "";
+    position: absolute;
+    top: -90px;
+    right: -60px;
+    width: 280px;
+    height: 280px;
+    border: 40px solid rgba(255, 255, 255, 0.07);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.patient-wijzigen-pagina .patient-wijzigen-header .pagina-titel {
+    position: relative;
+    margin: 0 0 12px;
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.patient-wijzigen-pagina .patient-wijzigen-header p {
+    position: relative;
+    margin: 0 0 18px;
+    color: #dbeafe;
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.patient-wijzigen-pagina .patient-wijzigen-header span {
+    display: inline-block;
+    position: relative;
+    padding: 7px 12px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 13px;
+}
+
+/* Formulier kaart */
+
+.patient-wijzigen-pagina .patient-wijzigen-kaart {
+    width: 100%;
+    max-width: 1050px;
+    box-sizing: border-box;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.patient-wijzigen-pagina .patient-wijzigen-kaart h2 {
+    margin: 0 0 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #0f172a;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.patient-wijzigen-pagina .patient-wijzigen-formulier {
+    max-width: none;
+    width: 100%;
+}
+
+/* Desktop grid */
+
+.patient-wijzigen-pagina .patient-formulier-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 26px;
+}
+
+.patient-wijzigen-pagina .patient-veld-volledig {
+    grid-column: 1 / -1;
+}
+
+.patient-wijzigen-pagina .patient-formulier-grid .veld {
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+/* Invoervelden */
+
+.patient-wijzigen-pagina .veld label {
+    display: block;
+    margin-bottom: 10px;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.patient-wijzigen-pagina .veld input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.6;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.patient-wijzigen-pagina .veld input:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.patient-wijzigen-pagina .patient-adres-titel {
+    margin-top: 30px;
+}
+
+/* Knoppen */
+
+.patient-wijzigen-pagina .patient-wijzigen-knoppen {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.patient-wijzigen-pagina .patient-wijzigen-knoppen .knop {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.patient-wijzigen-pagina .knop-primair {
+    background: #2563eb;
+    border: 1px solid #2563eb;
+    color: #ffffff;
+}
+
+.patient-wijzigen-pagina .knop-primair:hover {
+    background: #1d4ed8;
+}
+
+.patient-wijzigen-pagina .knop-secundair {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+}
+
+.patient-wijzigen-pagina .knop-secundair:hover {
+    background: #f1f5f9;
+}
+
+/* Unhappy flow */
+
+.patient-wijzigen-pagina .veld input[aria-invalid="true"] {
+    background: #fef2f2;
+    border-color: #dc2626;
+}
+
+.patient-wijzigen-pagina .veld-fout {
+    margin-top: 8px;
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.patient-wijzigen-pagina .patient-wijzig-fout {
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 4px solid #dc2626;
+    border-radius: 8px;
+    color: #991b1b;
+    font-size: 14px;
+}
+
+/* Happy flow */
+
+.patient-wijzig-succes {
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-left: 4px solid #16a34a;
+    border-radius: 8px;
+    color: #166534;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* ========================================
+   PATIËNTENOVERZICHT ACTIES
+======================================== */
+
+.patient-acties {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.patient-acties .knop {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 9px 14px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.patient-acties .patient-wijzigen {
+    background: #2563eb;
+    border: 1px solid #2563eb;
+    color: #ffffff;
+}
+
+.patient-acties .patient-wijzigen:hover {
+    background: #1d4ed8;
+}
+
+/* Patiëntgegevens bekijken */
+
+.patient-gegevens-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.patient-gegevens-header .blok-titel {
+    margin: 0;
+}
+
+.patient-wijzig-actie .knop {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 11px 18px;
+    background: #2563eb;
+    color: #ffffff;
+    border: 1px solid #2563eb;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.patient-wijzig-actie .knop:hover {
+    background: #1d4ed8;
+}
+
+/* Toegankelijkheid */
+
+.patient-wijzigen-pagina a:focus-visible,
+.patient-wijzigen-pagina button:focus-visible,
+.patient-acties a:focus-visible,
+.patient-wijzig-actie a:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media screen and (max-width: 900px) {
+
+    .patient-wijzigen-pagina .patient-wijzigen-kaart {
+        padding: 24px;
+    }
+
+    .patient-wijzigen-pagina .patient-formulier-grid {
+        gap: 18px;
+    }
+
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media screen and (max-width: 600px) {
+
+    .patient-wijzigen-pagina .patient-wijzigen-header {
+        padding: 24px 20px;
+        margin-bottom: 18px;
+        border-radius: 10px;
+    }
+
+    .patient-wijzigen-pagina .patient-wijzigen-header .pagina-titel {
+        font-size: 25px;
+    }
+
+    .patient-wijzigen-pagina .patient-wijzigen-header p {
+        font-size: 18px;
+    }
+
+    .patient-wijzigen-pagina .patient-wijzigen-kaart {
+        padding: 18px;
+        border-radius: 10px;
+    }
+
+    .patient-wijzigen-pagina .patient-wijzigen-kaart h2 {
+        font-size: 18px;
+    }
+
+    .patient-wijzigen-pagina .patient-formulier-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .patient-wijzigen-pagina .veld input {
+        font-size: 16px;
+    }
+
+    .patient-wijzigen-pagina .patient-wijzigen-knoppen {
+        flex-direction: column-reverse;
+    }
+
+    .patient-wijzigen-pagina .patient-wijzigen-knoppen .knop,
+    .patient-wijzigen-pagina .patient-wijzigen-terug {
+        width: 100%;
+        box-sizing: border-box;
+        justify-content: center;
+    }
+
+    .patient-acties {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .patient-acties .knop {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .patient-gegevens-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .patient-wijzig-actie,
+    .patient-wijzig-actie .knop {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+}

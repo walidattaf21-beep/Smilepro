@@ -7,24 +7,33 @@ use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 
-// Laravel zou zelf de tabel "patients" zoeken, daarom geven we de naam op.
+// Laravel zou zelf de tabel "patients" zoeken.
 #[Table('patienten')]
-#[Fillable(['user_id', 'geboortedatum', 'telefoonnummer', 'adres', 'postcode', 'woonplaats'])]
+#[Fillable([
+    'user_id',
+    'geboortedatum',
+    'telefoonnummer',
+    'adres',
+    'postcode',
+    'woonplaats'
+])]
 class Patient extends Model
 {
     /**
-     * Maakt een account met de rol patiënt én de bijbehorende patiëntgegevens aan.
-     * In één transactie: mislukt het tweede deel, dan wordt het eerste teruggedraaid,
-     * zodat er nooit een account zonder patiëntgegevens in de database staat.
+     * Maakt een account en de bijbehorende patiëntgegevens aan.
      */
-    public static function registreer(array $account, array $persoonsgegevens): User
-    {
+    public static function registreer(
+        array $account,
+        array $persoonsgegevens
+    ): User {
         return DB::transaction(function () use ($account, $persoonsgegevens) {
+
             $gebruiker = new User($account);
             $gebruiker->rol = 'patient';
             $gebruiker->save();
 
             $persoonsgegevens['user_id'] = $gebruiker->id;
+
             Patient::create($persoonsgegevens);
 
             return $gebruiker;
@@ -32,14 +41,14 @@ class Patient extends Model
     }
 
     /**
-     * De patiënten voor het overzicht (patiëntnummer, naam, geboortedatum, telefoon), op naam gesorteerd.
-     * INNER JOIN users: de naam staat in users, de rest in patienten.
+     * Haalt patiënten op voor het patiëntenoverzicht.
      */
-    public static function getOverzicht(?string $zoekterm = null): array
-    {
-        // Zonder zoekterm: alle patiënten. Met zoekterm: naam bevat de term, of het patiëntnummer is precies de term.
-        // De term gaat als parameter mee (geen SQL-injectie); % en _ worden ge-escaped zodat ze gewone tekens zijn.
-        $naamBevat = $zoekterm === null ? null : '%' . addcslashes($zoekterm, '%_\\') . '%';
+    public static function getOverzicht(
+        ?string $zoekterm = null
+    ): array {
+        $naamBevat = $zoekterm === null
+            ? null
+            : '%' . addcslashes($zoekterm, '%_\\') . '%';
 
         return DB::select(
             'SELECT
@@ -53,18 +62,25 @@ class Patient extends Model
                 OR u.name LIKE ?
                 OR p.id = ?
             ORDER BY u.name',
-            [$zoekterm, $naamBevat, ctype_digit((string) $zoekterm) ? (int) $zoekterm : null]
+            [
+                $zoekterm,
+                $naamBevat,
+                ctype_digit((string) $zoekterm)
+                    ? (int) $zoekterm
+                    : null,
+            ]
         );
     }
 
     /**
-     * De persoonsgegevens van één patiënt (uit patienten en users), of null als hij niet bestaat.
+     * Haalt de persoonsgegevens van één patiënt op.
      */
     public static function getGegevens(int $patientId): ?object
     {
         return DB::selectOne(
             'SELECT
                 p.id,
+                p.user_id,
                 u.name AS naam,
                 u.email,
                 p.geboortedatum,
@@ -78,5 +94,55 @@ class Patient extends Model
             WHERE p.id = ?',
             [$patientId]
         );
+    }
+
+    /**
+     * Wijzigt het account en de persoonsgegevens
+     * binnen één database-transactie.
+     */
+    public static function wijzig(
+        int $patientId,
+        array $account,
+        array $persoonsgegevens
+    ): void {
+
+        DB::transaction(function () use (
+            $patientId,
+            $account,
+            $persoonsgegevens
+        ) {
+
+            // Haal de patiënt op.
+            $patient = self::query()
+                ->lockForUpdate()
+                ->findOrFail($patientId);
+
+            // Haal het bijbehorende patiëntaccount op.
+            $gebruiker = User::query()
+                ->where('rol', 'patient')
+                ->lockForUpdate()
+                ->findOrFail($patient->user_id);
+
+            // Wijzig gegevens in users.
+            $gebruiker->name = $account['name'];
+            $gebruiker->email = $account['email'];
+
+            // Reset de verificatie als het e-mailadres verandert.
+            if ($gebruiker->isDirty('email')) {
+                $gebruiker->email_verified_at = null;
+            }
+
+            $gebruiker->save();
+
+            // Wijzig gegevens in patienten.
+            $patient->update([
+                'geboortedatum' => $persoonsgegevens['geboortedatum'],
+                'telefoonnummer' => $persoonsgegevens['telefoonnummer'],
+                'adres' => $persoonsgegevens['adres'],
+                'postcode' => $persoonsgegevens['postcode'],
+                'woonplaats' => $persoonsgegevens['woonplaats'],
+            ]);
+
+        });
     }
 }
